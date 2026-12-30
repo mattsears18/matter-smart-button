@@ -1,0 +1,51 @@
+partdown 3
+part "Back plate" {
+  material "PETG"
+  color "#e4dbcd"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by injection_mold, material "ABS"
+
+  param plate_t = 3 mm in 2..5 mm "Plate thickness"
+  param screw_d = 4.5 mm in 3.5..6 mm "Wall screw clearance"
+
+  // Sits inside the shell's back opening, flush with its rim against the wall.
+  sketch plate_plan on xz { outline = rect(69.4 mm, 113.4 mm, center: [0, 60 mm], corner: 8 mm) }
+  plate = extrude(plate_plan, plate_t)
+
+  // why: thickened around each wall screw, so the countersink leaves 3.75 mm of
+  // material behind the head instead of 0.75 mm.
+  // why: the two fixings are 92 mm apart, as far as the plate allows, because a toddler
+  // will hang on this box. Each one needs a drywall anchor or a stud, not a bare screw.
+  sketch pad_plan on plate.front {
+    lower_pad = circle(d: 15 mm, center: [0, 14 mm])
+    upper_pad = circle(d: 15 mm, center: [0, 106 mm])
+    outline = lower_pad + upper_pad
+  }
+  pads = extrude(pad_plan, 3 mm)
+
+  // why: countersunk from inside, so the plate lies flat on the wall.
+  wall_screws = hole(pads.end, at: [[0, 14 mm], [0, 106 mm]], d: screw_d, countersink_d: 9 mm)
+
+  // Two tongues hook into the shell so it hangs before the screws go in.
+  sketch tongue_plan on plate.front {
+    left_tongue = rect(14 mm, 6 mm, center: [-20 mm, 110.3 mm])
+    outline = left_tongue + mirror(left_tongue, across: y)
+  }
+  tongues = extrude(tongue_plan, 11 mm)
+  tongue_lead = chamfer(edges(tongues.end, tongues.sides), 1.2 mm)
+
+  // Two posts stand on the shell's screw bosses and take the fixing screws.
+  sketch block_plan on plate.front {
+    left_block = rect(10 mm, 11 mm, center: [-9 mm, 12.5 mm], corner: 1 mm)
+    outline = left_block + mirror(left_block, across: y)
+  }
+  blocks = extrude(block_plan, 12 mm)
+  block_taps = hole(blocks.bottom, at: [[-9 mm, 10 mm], [9 mm, 10 mm]], thread: "M3", depth: 9 mm)
+
+  // why: wall side down prints the whole plate with no support at all.
+  frame print_bed = place(plate.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  check min_wall >= 1.8 mm
+}

@@ -1,0 +1,26 @@
+partdown 3
+assembly "Nursery Button" {
+  use shell = part("shell.part")
+  use backplate = part("backplate.part")
+  use fan_bezel = part("bezel_fan.part")
+  use light_bezel = part("bezel_light.part")
+  use fan_button = part("button.part")
+  use light_button = part("button.part")
+  use board = part("devkit.part")
+  use cells = part("battery_holder.part")
+  use screws = part("screw.part", copies: 2)
+
+  joint plate_on = fixed(shell.base, backplate.base, same_way: true)
+  joint board_in = fixed(shell.base, board.base, same_way: true)
+  joint cells_in = fixed(shell.base, cells.base, same_way: true)
+  joint fan_button_on = fixed(shell.fan_seat, fan_button.mount, same_way: true)
+  joint light_button_on = fixed(shell.light_seat, light_button.mount, same_way: true)
+  joint fan_bezel_on = fixed(shell.fan_seat, fan_bezel.mount, same_way: true)
+  joint light_bezel_on = fixed(shell.light_seat, light_bezel.mount, same_way: true)
+  joint screws_in = fixed(shell.screw_seats, screws.seat, same_way: true)
+
+  fit plate_screws = threaded(screws, backplate)
+
+  check no_collisions(sweep: [])
+  check size.z < 130 mm
+}

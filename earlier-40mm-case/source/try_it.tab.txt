@@ -1,0 +1,36 @@
+{"title": "Try it", "about": "A toddler presses the buttons at their own height", "show": "world",
+ "format": "4.162", "physics": 8, "result": "simulated",
+ "place": {"like": "bedroom", "wall": 0},
+ "design": {"fixed": true, "at": [0, 0, "620 mm"]},
+ "props": {
+  "led": {"shapes": [{"cylinder": ["3 mm", "1 mm"], "turn": ["90 deg", 0, 0], "color": "#55575c", "finish": "matte"}],
+          "at": ["design", 0, "-39.5 mm", "(shell.fan_z + shell.light_z) / 2"]},
+  "teddy": {"model": "teddy", "at": ["260 mm", "-200 mm", 0], "mass": "180 g"},
+  "blocks": {"model": "toy_block", "at": ["-250 mm", "-300 mm", 0], "mass": "25 g",
+             "copies": [{"at": ["-180 mm", "-260 mm", 0]}, {"at": ["-300 mm", "-220 mm", 0]}]}
+ },
+ "electronics": {
+  "sensors": {"fan_touch": {"touch": "fan_button"}, "light_touch": {"touch": "light_button"}},
+  "loop": {
+   "fan_on": "mod(fan_on + rose(fan_touch), 2)",
+   "light_on": "mod(light_on + rose(light_touch), 2)",
+   "pip": "max(fan_touch, light_touch)"
+  },
+  "outputs": [
+   {"change": "led", "glow": 0, "color": "#55575c"},
+   {"change": "led", "when": "pip", "glow": 1, "color": "#ffc233"},
+   {"change": "fan_button", "when": "fan_touch", "shift": [0, 0, "-2.5 mm"]},
+   {"change": "light_button", "when": "light_touch", "shift": [0, 0, "-2.5 mm"]}
+  ]
+ },
+ "camera": {"from": ["20 deg", "8 deg"], "at": ["design", 0, "-70 mm", "(shell.fan_z + shell.light_z) / 2"], "span": "340 mm"},
+ "scenes": [
+  {"title": "Press the fan", "duration": "5 s", "expect": ["teddy on floor"],
+   "inputs": ["24 mm <= shell.fan_z <= 48 mm", "68 mm <= shell.light_z <= 104 mm"],
+   "steps": [{"t": "0.6 s", "for": "1.6 s", "hand": true, "push": ["fan_button", 0, 0, "6 mm"],
+              "force": [0, "8 N", 0], "ramp": "0.3 s", "button": "Press the fan"}]},
+  {"title": "Low enough to reach", "duration": "6 s", "expect": ["teddy on floor"],
+   "camera": {"from": ["20 deg", "5 deg"], "at": ["100 mm", "-150 mm", "400 mm"], "span": "1300 mm"},
+   "steps": [{"t": "0.8 s", "for": "1.6 s", "hand": true, "push": ["light_button", 0, 0, "6 mm"],
+              "force": [0, "8 N", 0], "ramp": "0.3 s", "button": "Turn on the light"}]}
+ ]}

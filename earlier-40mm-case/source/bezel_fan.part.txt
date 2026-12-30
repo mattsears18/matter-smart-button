@@ -1,0 +1,30 @@
+partdown 3
+part "Fan bezel" {
+  material "PETG"
+  color "#4fa8a0"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param outer_d = 44 mm in 40..54 mm "Outer diameter"
+  param inner_d = 32 mm in 30..34 mm "Tucks under the button flange"
+  param ring_t = 1.6 mm in 1.2..2.5 mm "Ring thickness"
+
+  // why: colour alone will not do for a toddler, so the ring is a raised shape as well.
+  // It drops into the faceplate recess, so it sits flush and the flange holds it down.
+  sketch ring_plan on xy {
+    disc = circle(d: outer_d)
+    bore = circle(d: inner_d)
+    outline = disc - bore
+  }
+  ring = extrude(ring_plan, ring_t, down: true)
+  ring_soft = fillet(edges(ring.top, ring.sides), 0.4 mm)
+
+  // Three swept blades: a different count and sweep from the light ring, so the two differ by touch.
+  // why: kept between radius 18.3 and 21.6, clear of the flange and of the rim round.
+  sketch blades_plan on ring.top { outline = spin(slot(from: [-0.8 mm, 19.4 mm], to: [3.4 mm, 20.2 mm], width: 2.2 mm), count: 3) }
+  blades = extrude(blades_plan, 1.2 mm)
+  blade_soft = fillet(edges(blades.end, blades.sides), 0.5 mm)
+
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

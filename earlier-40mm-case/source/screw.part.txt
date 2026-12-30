@@ -1,0 +1,16 @@
+partdown 3
+part "M3 x 14 pan screw" {
+  material "304 stainless"
+  color "#9aa0a6"
+  bought
+  designation "ISO 1580 M3 x 14"
+
+  sketch head_plan on xy { outline = circle(d: 6 mm) }
+  head = extrude(head_plan, 2.5 mm)
+  head_soft = fillet(edges(head.top, head.sides), 0.6 mm)
+
+  sketch shank_plan on head.top { outline = circle(d: 3 mm) }
+  shank = extrude(shank_plan, 11.5 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 3
+part "Light bezel" {
+  material "PETG"
+  color "#e8b33a"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param outer_d = 44 mm in 40..54 mm "Outer diameter"
+  param inner_d = 32 mm in 30..34 mm "Tucks under the button flange"
+  param ring_t = 1.6 mm in 1.2..2.5 mm "Ring thickness"
+
+  // why: colour alone will not do for a toddler, so the ring is a raised shape as well.
+  // It drops into the faceplate recess, so it sits flush and the flange holds it down.
+  sketch ring_plan on xy {
+    disc = circle(d: outer_d)
+    bore = circle(d: inner_d)
+    outline = disc - bore
+  }
+  ring = extrude(ring_plan, ring_t, down: true)
+  ring_soft = fillet(edges(ring.top, ring.sides), 0.4 mm)
+
+  // Twelve rays: the light button reads as a sun by touch and by sight.
+  // why: kept between radius 18.3 and 21.6, clear of the flange and of the rim round.
+  sketch rays_plan on ring.top { outline = spin(rect(3.4 mm, 3.2 mm, center: [0, 19.8 mm], corner: 1.2 mm), count: 12) }
+  rays = extrude(rays_plan, 1.2 mm)
+  ray_soft = fillet(edges(rays.end, rays.sides), 0.5 mm)
+
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

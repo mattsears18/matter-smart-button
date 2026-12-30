@@ -1,0 +1,17 @@
+{"title": "Inside", "about": "Where each bought part sits, and how much room it has",
+ "show": "model", "format": "4.162",
+ "headline": "Four bought parts fit, each sized to a real orderable item",
+ "faint": ["shell", "backplate"],
+ "rows": [
+  {"name": "Dev board", "parts": ["board"], "color": "blue", "label": true,
+   "value": "{board.zsize as length} x {board.ysize as length}",
+   "note": "On edge in a card slot, 0.3 mm a side, 0.5 mm clear of the plate.", "zoom": true},
+  {"name": "Cells", "parts": ["cells"], "color": "orange", "label": true,
+   "value": "{cells.xsize as length} x {cells.zsize as length}",
+   "note": "Pololu 1143, 63 x 26 x 16 mm. Bay is 16.6 x 63.6 x 30 mm."},
+  {"name": "Buttons", "parts": ["fan_button", "light_button"], "color": "green", "label": true,
+   "value": "{fan_button.ysize as length} behind the panel",
+   "note": "Barrel and microswitch clear the plate by 4 mm."},
+  {"name": "Screws", "parts": ["screws"], "color": "purple", "label": true,
+   "value": "M3 x 14", "note": "Up through the floor into the plate's posts."}
+ ]}

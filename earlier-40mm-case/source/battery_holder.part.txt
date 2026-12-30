@@ -1,0 +1,20 @@
+partdown 3
+part "2 x AAA holder" {
+  material "ABS"
+  color "#2b2b2e"
+  bought
+  designation "Pololu 1143, 2 x AAA enclosed holder with switch, 63 x 26 x 16 mm"
+
+  // why: AAA, not a coin cell, and behind a screwed cover.
+  // why: the leads end in a 2-pin plug. The cells are unplugged before USB goes in,
+  // because USB power reaching alkaline cells can make them leak or burst.
+  // The envelope is the maker's published 63 x 26 x 16 mm; leads are left out.
+  sketch body_plan on yz(18.6 mm) { outline = rect(26 mm, 63 mm, center: [-16.5 mm, 41.8 mm], corner: 2 mm) }
+  holder = extrude(body_plan, 16 mm)
+  holder_soft = chamfer(edges(holder.end, holder.sides), 1 mm)
+
+  sketch cell_plan on holder.end { outline = slot(from: [-22.5 mm, 22 mm], to: [-22.5 mm, 60 mm], width: 10.8 mm) + slot(from: [-10.5 mm, 22 mm], to: [-10.5 mm, 60 mm], width: 10.8 mm) }
+  cell_pockets = cut(cell_plan, depth: 1.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

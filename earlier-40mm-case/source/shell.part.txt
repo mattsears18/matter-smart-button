@@ -1,0 +1,107 @@
+partdown 3
+part "Shell" {
+  material "PETG"
+  color "#f4ede2"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  or made by injection_mold, material "ABS"
+
+  param w = 76 mm in 60..90 mm "Outer width"
+  param h = 120 mm in 100..150 mm "Outer height"
+  param depth = 40 mm in 34..50 mm "Wall to face"
+  param wall = 3 mm in 2.4..5 mm "Wall thickness"
+  param hole_d = 30.2 mm in 29..32 mm "Button hole"
+  param fan_z = 36 mm in 24..48 mm "Fan button height"
+  param light_z = 88 mm in 68..104 mm "Light button height"
+  param corner = 10 mm in 4..16 mm "Corner radius"
+
+  // The outer pebble, drawn at the wall and grown toward the room.
+  sketch outer_plan on xz { outline = rect(w, h, center: [0, h / 2], corner: corner) }
+  body = extrude(outer_plan, depth)
+
+  // why: every edge a toddler can walk into is rounded, not chamfered.
+  face_rim = fillet(edges(body.front, body.sides), 6 mm)
+
+  // Hollow it, leaving the back open for the plate.
+  cavity = shell(open: body.start, wall: wall)
+
+  // why: the faceplate is built up to 4.2 mm behind each button, so the bezel recess
+  // still leaves 2.6 mm of plate under the flange that the child pushes against.
+  sketch face_pad_plan on xz(37 mm) {
+    fan_pad = circle(d: 50 mm, center: [0, fan_z])
+    light_pad = circle(d: 50 mm, center: [0, light_z])
+    outline = fan_pad + light_pad
+  }
+  face_pads = extrude(face_pad_plan, 1.2 mm, down: true)
+
+  // why: the bezel drops into this recess and the button's flange traps it, so the
+  // coloured ring needs no glue and cannot be picked off.
+  sketch recess_plan on body.front {
+    fan_recess = circle(d: 44.4 mm, center: [0, fan_z])
+    light_recess = circle(d: 44.4 mm, center: [0, light_z])
+    outline = fan_recess + light_recess
+  }
+  bezel_recesses = cut(recess_plan, depth: 1.6 mm)
+
+  // The two button holes and the feedback LED between them.
+  button_holes = hole(body.front, at: [[0, fan_z], [0, light_z]], d: hole_d)
+  led_hole = hole(body.front, at: [0, (fan_z + light_z) / 2], d: 3.2 mm)
+
+  // why: the floor is thickened under each fixing screw, so the counterbore still
+  // leaves 4.4 mm of material below the screw head instead of 0.4 mm.
+  sketch screw_boss_plan on xy(3 mm) {
+    left_boss = circle(d: 12 mm, center: [-9 mm, -10 mm])
+    right_boss = circle(d: 12 mm, center: [9 mm, -10 mm])
+    outline = left_boss + right_boss
+  }
+  screw_bosses = extrude(screw_boss_plan, 3.8 mm)
+
+  // why: a card slot on the Y axis, so it prints with no overhang when the faceplate is on the bed.
+  // The left rib starts above the board's USB-C, the right one stops below its radio module,
+  // and each still meets the floor or the roof bar, so the shell stays one piece.
+  sketch board_guide_plan on xz(3 mm) {
+    guide_floor = rect(9.8 mm, 3 mm, center: [-30.6 mm, 4.5 mm])
+    guide_left = rect(2.7 mm, 40.6 mm, center: [-31.15 mm, 36.3 mm])
+    guide_right = rect(1.9 mm, 26 mm, center: [-26.65 mm, 19 mm])
+    guide_roof = rect(11.8 mm, 2 mm, center: [-29.6 mm, 55.6 mm])
+    outline = guide_floor + guide_left + guide_right + guide_roof
+  }
+  board_guide = extrude(board_guide_plan, 30 mm)
+
+  // The cell holder slides into a C of two rails and an inner rib.
+  // why: sized to a Pololu 1143, 63 x 26 x 16 mm, which is a real part with published
+  // dimensions, rather than to a guess. The bay is 16.6 x 63.6 x 30 mm.
+  // why: its floor sits at 10 mm, above where the shell's corner round pulls the
+  // inner wall inward, so the holder clears the corner.
+  sketch battery_guide_plan on xz(3 mm) {
+    floor_rail = rect(18.9 mm, 3 mm, center: [26.05 mm, 8.5 mm])
+    roof_rail = rect(18.9 mm, 3 mm, center: [26.05 mm, 75.1 mm])
+    inner_rail = rect(2.2 mm, 63.6 mm, center: [17.3 mm, 41.8 mm])
+    outline = floor_rail + roof_rail + inner_rail
+  }
+  battery_guide = extrude(battery_guide_plan, 30 mm)
+
+  // Two pockets that take the back plate's tongues, so only the lower screws are undone.
+  sketch catch_plan on xz(3 mm) {
+    catch_outer = rect(28 mm, 10.6 mm, center: [-22 mm, 110.3 mm])
+    catch_gap = rect(14.6 mm, 6.6 mm, center: [-20 mm, 110.3 mm])
+    one_catch = catch_outer - catch_gap
+    outline = one_catch + mirror(one_catch, across: y)
+  }
+  catches = extrude(catch_plan, 13 mm)
+
+  // why: depth stops the drill at the top of the boss. Without it the hole runs on
+  // through the cavity and out through the roof.
+  // why: a tool is needed to open it, so a child cannot reach the cells. There is deliberately
+  // no USB opening: reflashing means taking these two screws out.
+  fixings = hole(body.bottom, at: [[-9 mm, 10 mm], [9 mm, 10 mm]], d: 3.4 mm, depth: 6.8 mm, counterbore_d: 6.6 mm, counterbore_depth: 2.6 mm)
+
+  frame fan_seat = place(body.front, at: [0, fan_z])
+  frame light_seat = place(body.front, at: [0, light_z])
+  frame screw_seats = axis(fixings, at: body.bottom)
+  // why: faceplate down needs the least support, and every rib runs up the print.
+  frame print_bed = place(body.front, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  check min_wall >= 1.8 mm
+}

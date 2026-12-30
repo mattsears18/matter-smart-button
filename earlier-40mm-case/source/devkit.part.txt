@@ -1,0 +1,21 @@
+partdown 3
+part "ESP32-H2 dev board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f6f45"
+  bought
+  designation "ESP32-H2-DevKitM-1, 48.26 x 25.4 mm"
+
+  // rough: board outline, the radio module and the USB-C only; headers and passives are left out.
+  // The module and the connector sit on opposite faces and at opposite ends, which is what
+  // lets the shell's slot ribs reach the floor and the roof bar.
+  sketch board_plan on yz(-29.5 mm) { outline = rect(25.4 mm, 48.26 mm, center: [-16.2 mm, 30.13 mm], corner: 2 mm) }
+  board = extrude(board_plan, 1.6 mm)
+
+  sketch can_plan on board.end { outline = rect(18 mm, 18 mm, center: [-16.2 mm, 43 mm], corner: 1 mm) }
+  can = extrude(can_plan, 3 mm)
+
+  sketch usb_plan on board.start { outline = rect(9 mm, 3.4 mm, center: [16.2 mm, 12.7 mm], corner: 0.8 mm) }
+  usb = extrude(usb_plan, 3.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

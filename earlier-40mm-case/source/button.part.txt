@@ -1,0 +1,30 @@
+partdown 3
+part "Arcade pushbutton 30 mm" {
+  material "ABS"
+  color "#faf7f1"
+  bought
+  designation "30 mm snap-in momentary pushbutton, Sanwa OBSF-30 or equivalent, with a plunger that cannot be pulled out from the front"
+
+  param flange_d = 35.5 mm in 33..38 mm "Flange on the faceplate"
+  param cap_d = 29 mm in 26..31 mm "Plunger"
+  param barrel_d = 28 mm in 26..30 mm "Barrel behind the panel"
+  param behind = 33 mm in 28..38 mm "Depth behind the panel"
+
+  // why: the plunger must be captive from behind. A loose 29 mm cap would pass the
+  // small-parts cylinder, so a clone whose cap pulls off is not a substitute.
+  // rough: a stand-in for the bought button. Origin is the panel surface, +Z toward the room.
+  sketch flange_plan on xy { outline = circle(d: flange_d) }
+  flange = extrude(flange_plan, 2 mm)
+
+  sketch cap_plan on flange.top { outline = circle(d: cap_d) }
+  cap = extrude(cap_plan, 4 mm)
+  cap_soft = fillet(edges(cap.top, cap.sides), 2 mm)
+
+  sketch barrel_plan on xy { outline = circle(d: barrel_d) }
+  barrel = extrude(barrel_plan, behind - 10 mm, down: true)
+
+  sketch switch_plan on barrel.end { outline = rect(20 mm, 13 mm, center: [0, 3 mm], corner: 1 mm) }
+  microswitch = extrude(switch_plan, 10 mm)
+
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
