@@ -27,15 +27,15 @@ The version here uses a flat rechargeable battery and two wide press pads instea
 3. An Apple home hub that supports Thread, such as a HomePod mini, receives it.
 4. An Apple Home automation toggles the light or the fan.
 
-Each pad is planned as a Matter *Generic Switch* that reports single presses only. The [build notes](docs/build-notes.md) explain why, and cover the automation setup.
+Each pad is a Matter *Generic Switch* that reports single presses only. The [build notes](docs/build-notes.md) explain why, and the [assembly and bench guide](docs/assembly-and-bench-guide.md) covers the automation setup.
 
 ## Where it stands
 
 | | Status |
 |---|---|
 | Slim case | Designed. First fit-test print is being prepared. |
-| Electronics | Parts chosen, not yet bought or tested. |
-| Firmware | Being drafted. Not in this repo yet. |
+| Electronics | Parts chosen, not yet tested. |
+| Firmware | [Draft](firmware) that compiles and passes logic tests on a computer. It has never run on a real board. |
 | Apple Home pairing | Not tested. This is the biggest open question. |
 | Battery life | Estimated at 16 to 20 months per charge, or about 10 in the worst case. Needs a bench test. |
 
@@ -48,14 +48,16 @@ The case also assumes the circuit board is 4.5 mm tall, because the maker doesn'
 | 1 | Seeed Studio XIAO nRF52840 board |
 | 1 | Adafruit 1578 battery, protected 3.7 V 500 mAh lithium polymer |
 | 4 | Omron B3F-4000 switches, legs trimmed to 1.4 mm |
-| 4 | M3 x 10 mm button head screws, heads up to 5.7 mm wide |
+| 4 | M3 x 10 mm button head screws, heads up to 5.7 mm wide, for the finished button |
 | 4 | #8 countersunk wall screws with anchors, heads up to 8.8 mm wide |
 
-That came to roughly $35 with shipping, before tax, in December 2026. The [parts list](docs/parts-list.md) has more detail.
+You also need about 30 gauge insulated wire. The board, battery and switches cost about $21 in December 2026, before shipping and tax. The [parts list](docs/parts-list.md) has part numbers and tools.
+
+**About the case screws:** shorter M3 x 8 mm pan head screws are fine for bench testing only. Use the M3 x 10 mm button heads on the finished button.
 
 ## Print it
 
-Open [slim-case-all-parts.3mf](slim-case/print/slim-case-all-parts.3mf) in PrusaSlicer. It has all four parts, already facing the right way, with their own wall and infill settings.
+Open [slim-case-all-parts.3mf](slim-case/print/slim-case-all-parts.3mf) in PrusaSlicer. It has all four parts, already facing the right way, with their own wall and infill settings. The current back plate has a shallow 0.5 mm pocket for the battery. An older print without it is out of date.
 
 - **Material:** PETG. PLA is fine for checking the fit.
 - **Layer height:** 0.2 mm
@@ -69,15 +71,21 @@ To look at a part first, open its STL. GitHub shows it in a 3D viewer:
 
 <img src="images/slim-inside.png" alt="Inside the slim button: the board at the top, the battery below it, and a switch at each side of both pads" width="480">
 
-This is the planned order. Nobody has followed it yet, and there's no wiring diagram so far.
+**Follow the [assembly and bench guide](docs/assembly-and-bench-guide.md).** It covers loading the firmware, pairing with Apple Home, wiring, soldering the battery, charging and closing the case, with a pass and a stop point for each step. Nobody has followed it on real hardware yet.
 
-1. Test the board and firmware on a bench, including pairing with Apple Home.
-2. Trim the switch legs and set the four switches on their blocks.
-3. Fix the board in place with thin tape, about 0.4 mm thick. Its USB-C port faces the recess in the middle.
-4. Wire the switches and the battery to the board. The board has no battery socket, so the battery's wires are soldered on. **Cut and solder one wire at a time, because touching them together shorts the battery.**
-5. Lay the battery in its pocket, with nothing sharp under or beside it.
-6. Screw the back plate to the wall, into anchors or a stud.
-7. Put the pads in the case front, hook its top edge over the back plate, and fit the four case screws.
+| From | To |
+|---|---|
+| Both light switches, side by side | D0 and GND |
+| Both fan switches, side by side | D1 and GND |
+| Battery red | BAT+ on the underside of the board |
+| Battery black | BAT- on the underside of the board |
+
+**Never connect the battery to 3V3 or 5V, and cut and solder one battery wire at a time.** Touching the two wires together shorts the battery.
+
+The guide ends on the bench. Once the button passes everything there, putting it on the wall is planned like this:
+
+1. Take the front off, and screw the back plate to the wall through its four holes, into anchors or a stud. Keep the screws and tools away from the battery.
+2. Hook the top edge of the front over the back plate, and fit the four M3 x 10 mm button head screws.
 
 To charge it, take the front off and plug a USB-C cable into the board. Do this away from children.
 
@@ -97,12 +105,15 @@ Have someone qualified check the design and your build before it goes anywhere n
 | Folder | Contents |
 |---|---|
 | [`slim-case/`](slim-case) | The current design: [STEP model](slim-case/slim-button-assembly.step), print files and sources |
+| [`firmware/`](firmware) | Source code for the board, its [guide](firmware/README.md), and a [compiled draft](firmware/untested-draft) that hasn't been tested |
 | [`earlier-40mm-case/`](earlier-40mm-case) | The first design, kept for reference. Don't print this one by mistake. |
-| [`docs/`](docs) | Build notes and parts list |
+| [`docs/`](docs) | [Assembly and bench guide](docs/assembly-and-bench-guide.md), [parts list](docs/parts-list.md) and [build notes](docs/build-notes.md) |
 | [`images/`](images) | Pictures used on these pages |
 
 The `source` folders hold the design files from Claude's 3D Builds, saved as text.
 
 ## License
 
-No license has been set yet, so the usual copyright rules apply.
+The `firmware` folder is adapted from [felix920506/nrf52840-battery-button](https://github.com/felix920506/nrf52840-battery-button) and keeps its [MIT license](firmware/LICENSE). The compiled draft also contains code under [other licenses](firmware/untested-draft/THIRD_PARTY_NOTICES.txt).
+
+No license has been set for the rest of this repo yet, so the usual copyright rules apply there.
