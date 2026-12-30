@@ -1,0 +1,64 @@
+# Build notes
+
+These are the engineering notes behind the button. They began with the earlier ESP32-H2 design, and none of it has been tested on hardware yet.
+
+## What you need at home
+
+- **An Apple home hub with a Thread radio**, such as a HomePod mini. Some Apple TV 4K models qualify, but the 2022 model with 64 GB doesn't.
+- **A light and fan that Apple Home already controls.** The button never talks to them directly.
+
+The button sleeps to save power, so it can't relay for other Thread devices, and it needs a strong link to a hub or a Thread device that's always powered. Measure the signal at the exact spot on the wall. A weak link shows up as short battery life before it shows up as missed presses.
+
+## Test this first
+
+Apple's documentation lists Generic Switch as supported for momentary buttons, but it warns that the page may be out of date, and other reports conflict. Before you build anything:
+
+1. Load a generic switch example onto a development board.
+2. Pair it with Apple Home. Expect a warning that the accessory isn't certified.
+3. Check that a Single Press trigger appears in Automations and that it really runs.
+
+## Matter setup
+
+- One endpoint for each pad, of type Generic Switch (`0x000F`).
+- Turn on `MomentarySwitch` and `MomentarySwitchRelease` only.
+- Leave out long press and multi-press. With multi-press on, every press has to wait about half a second in case a second one follows. A toddler will just press again.
+
+One press then sends `InitialPress` and `ShortRelease`.
+
+## Designing for toddlers
+
+- **Limit repeat presses.** Ignore light presses within about 0.5 seconds of the last one, and fan presses within about 4 seconds. Switching a fan motor on and off quickly is hard on it.
+- **Debounce** for 20 to 30 ms.
+- **Mount it low:** about 60 to 75 cm from the floor.
+- **Tell the pads apart by position, shape and color.** Light on top, fan below, each with an icon that can be felt.
+- **Keep the click.** It's the fastest sign that a press worked.
+- **Avoid button batteries.** Swallowing one can cause severe burns within hours.
+- **Decide about night time.** The light button works at 2 am too. Apple Home can limit it by time of day, but a button that does nothing may confuse a child.
+
+## Apple Home automation
+
+The Home app's editor sets a device on or off, but doesn't offer a plain toggle. To get one:
+
+1. Create an automation with the button's Single Press as the trigger, and the light or fan as the action.
+2. Choose **Convert to Shortcut**.
+3. Replace the action with **Toggle** for that device.
+
+## Power
+
+The board should sleep until a pad wakes it, with radio polling kept as slow as possible. On paper, the slim version should last 16 to 20 months per charge, or about 10 in the worst case. To last a year, its average current has to stay under about 30 µA. Only a bench measurement can confirm that.
+
+The firmware also needs to:
+
+- read the battery level correctly and report when it's low
+- shut down before the battery is empty
+- charge at 100 mA, which takes about six hours
+
+## Main risks
+
+| Risk | Plan |
+|---|---|
+| Apple Home doesn't accept the button | Run the pairing test before buying the rest |
+| Weak Thread signal at the wall | Measure it there, and add a powered Thread device nearby if needed |
+| Battery life falls short | Measure the average current before mounting it |
+| The board is taller than assumed | Measure it before printing the final case |
+| A child gets to the battery | Closed with screws, no outside charging port, and a qualified review before use |
