@@ -1,0 +1,3 @@
+# These .zap files are JSON from Matter's ZCL Advanced Platform tool, not the Zap language.
+*.zap linguist-language=JSON
+**/zap-generated/** linguist-generated
