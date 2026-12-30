@@ -1,6 +1,6 @@
 # Build notes
 
-These are the engineering notes behind the button. They began with the earlier ESP32-H2 design, and none of it has been tested on hardware yet. To build one, follow the [assembly and bench guide](assembly-and-bench-guide.md).
+These are the engineering notes behind the button. They cover the slim version and the [exact parts ordered for it](parts-list.md): a Seeed XIAO nRF52840 board, an Adafruit 1578 battery and four B3F-4000 switches per button. None of it has been tested on hardware yet. To build one, follow the [assembly and bench guide](assembly-and-bench-guide.md).
 
 ## What you need at home
 
@@ -53,7 +53,7 @@ The [draft firmware](../firmware) is written to do the following, but none of it
 
 | Risk | Plan |
 |---|---|
-| Apple Home doesn't accept the button | Run the pairing test before buying the rest |
+| Apple Home doesn't accept the button | Run the pairing test before connecting the battery or building the case |
 | Weak Thread signal at the wall | Measure it there, and add a powered Thread device nearby if needed |
 | Battery life falls short | Measure the average current before mounting it |
 | The board is taller than assumed | Measure it before printing the final case |

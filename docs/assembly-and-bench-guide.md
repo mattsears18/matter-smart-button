@@ -17,6 +17,14 @@ Build one button all the way through before you start another. Do the steps in o
 
 ## Before you start
 
+**Parts for one button,** from the [parts list](parts-list.md):
+
+- 1 Seeed Studio XIAO nRF52840 board (102010448)
+- 1 Adafruit 1578 lithium battery, 3.7 V 500 mAh
+- 4 B3F-4000 tactile switches, Aratas (formerly Omron Components)
+- 4 M3x8 pan head Phillips screws (BFirst Industrial MPMS 003 0008 PH), for the bench
+- 4 M3x10 button head screws, for the finished button
+
 **M3x8 pan head screws are for bench testing only.** On paper they fit, but don't mount the button in the nursery with them. The finished button needs M3x10 button heads.
 
 | | M3x8 pan head, bench only | M3x10 button head, in the design |
@@ -196,9 +204,9 @@ Leave it on the bench for a week, out of children's reach. Open it to check the 
 ## Sources
 
 - [XIAO nRF52840, Seeed](https://wiki.seeedstudio.com/XIAO_BLE/)
-- [500 mAh battery, Adafruit](https://www.adafruit.com/product/1578)
+- [500 mAh battery 1578, Adafruit](https://www.adafruit.com/product/1578)
 - [Lithium battery safety, Adafruit](https://learn.adafruit.com/li-ion-and-lipoly-batteries.md?view=all)
-- [M3x8 screw sizes, DigiKey](https://www.digikey.co.uk/en/products/detail/bfirst-industrial/MPMS-003-0008-PH/274954)
+- [M3x8 screw sizes, DigiKey](https://www.digikey.com/product-detail/en/b-f-fastener-supply/MPMS-003-0008-PH/H743-ND/274954)
 - [Matter accessories, Apple](https://support.apple.com/en-us/HT213441)
 - [Thread devices, Apple](https://support.apple.com/102078)
 - [Uncertified warning, Apple developer forum](https://developer.apple.com/forums/thread/844870)

@@ -6,6 +6,16 @@ This was the first design. **The current one is the [slim case](../slim-case).**
 
 It holds two 30 mm arcade buttons, an ESP32-H2 board and two AAA batteries.
 
+These parts are for this earlier case only. None of them are used in the current button, whose parts are in the [parts list](../docs/parts-list.md).
+
+| Part | Notes |
+|---|---|
+| Espressif ESP32-H2-DevKitM-1 | Development board |
+| 2 × Sanwa OBSF-30 arcade buttons | 30 mm, snap-in |
+| 2 × AAA holder with switch | About 63 x 26 x 16 mm |
+| 3 mm amber LED and 4.7 kΩ resistor | Shows that a press registered |
+| 2 × M3 x 12 mm screws | The model shows 14 mm. See below. |
+
 Known problems:
 
 - **Battery:** the ESP32-H2 needs at least 3.0 V, and two AAA batteries drop below that with much of their charge left.

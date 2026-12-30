@@ -30,6 +30,12 @@ file is in [untested-draft](untested-draft).
 - A pad held down, for example by a toy, counts as one press and barely uses
   the battery.
 
+## Hardware
+
+For one button: 1 Seeed Studio XIAO nRF52840 (102010448), 1 Adafruit 1578
+battery (3.7 V, 500 mAh, protected) and 4 B3F-4000 tactile switches. Links are
+in the [parts list](../docs/parts-list.md).
+
 ## Wiring
 
 | From | To |
