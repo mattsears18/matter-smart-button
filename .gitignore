@@ -1,0 +1,8 @@
+# Unedited notes with personal details. Never commit these.
+private/
+
+# Sliced print files, specific to one printer and filament
+gcode/
+*.gcode
+
+.DS_Store
