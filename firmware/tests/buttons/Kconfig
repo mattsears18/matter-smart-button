@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+config APP_DEBOUNCE_MS
+	int
+	default 20
+config APP_DEBOUNCE_SAMPLES
+	int
+	default 4
+config APP_HELD_POLL_INTERVAL_MS
+	int
+	default 100
+config APP_HELD_POLL_SETTLE_US
+	int
+	default 10
+config APP_EVENT_QUEUE_SIZE
+	int
+	default 16
+source "Kconfig.zephyr"

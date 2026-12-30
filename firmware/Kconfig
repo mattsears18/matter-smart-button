@@ -1,0 +1,240 @@
+#
+# SPDX-License-Identifier: MIT
+#
+
+mainmenu "Battery powered switch"
+
+menu "Battery switch application"
+
+choice APP_TRANSPORT
+	prompt "Radio transport"
+	default APP_TRANSPORT_MATTER
+	help
+	  Selects the protocol used to report switch events and battery state.
+	  The switch/battery core in src/core does not depend on the transport;
+	  a new transport only has to implement src/transport/transport.h.
+
+config APP_TRANSPORT_MATTER
+	bool "Matter over Thread"
+	help
+	  Requires SB_CONFIG_MATTER=y in sysbuild.conf. Every switch is exposed
+	  as a Generic Switch endpoint (1..6), the battery as a Power Source
+	  cluster on endpoint 0.
+
+endchoice
+
+menu "Switch inputs"
+
+config APP_DEBOUNCE_MS
+	int "Debounce time [ms]"
+	default 20
+	range 1 200
+
+config APP_DEBOUNCE_SAMPLES
+	int "Samples that must agree within the debounce time"
+	default 4
+	range 1 16
+	help
+	  The debounce time is split into this many evenly spaced samples.
+	  A change is only accepted once that many samples in a row read
+	  the same level, so a noise spike on the switch cable (e.g. from
+	  mains wiring next to it) is not taken for a change. Increase it,
+	  together with the debounce time, if switches still trigger on
+	  their own. 1 restores a single sample at the end of the debounce
+	  time.
+
+config APP_HELD_POLL_INTERVAL_MS
+	int "Poll interval while a switch is held down [ms]"
+	default 100
+	range 10 2000
+	help
+	  A held switch is disconnected and only sampled at this interval, so
+	  that something leaning on a pad can't drain the battery.
+
+config APP_HELD_POLL_SETTLE_US
+	int "Pull-up settle time before sampling [us]"
+	default 10
+	range 1 1000
+
+endmenu
+
+menu "Battery"
+
+config APP_BATTERY_MEASURE_INTERVAL_S
+	int "Battery measurement interval [s]"
+	default 3600
+	range 60 86400
+
+config APP_BATTERY_WARNING_PERCENT
+	int "Report charge level 'Warning' at or below [%]"
+	default 20
+	range 0 100
+
+config APP_BATTERY_CRITICAL_PERCENT
+	int "Report charge level 'Critical' (recharge now) at or below [%]"
+	default 10
+	range 0 100
+
+config APP_BATTERY_CUTOFF_MV
+	int "Switch off below this battery voltage [mV]"
+	default 3400
+	range 3200 3700
+	help
+	  Switches the device off before the cell is empty, and before its own
+	  protection circuit disconnects it at about 3.0 V. Connecting USB
+	  power starts the device again.
+
+config APP_BATTERY_RESTART_MV
+	int "Start on battery only at or above this voltage [mV]"
+	default 3500
+	range 3200 3900
+
+config APP_BATTERY_CUTOFF_READINGS
+	int "Low readings in a row before switching off"
+	default 3
+	range 1 20
+
+endmenu
+
+menu "User interface"
+
+config APP_STATUS_LED
+	bool "Status LED"
+	default y
+	help
+	  Uses the devicetree alias 'status-led' for pairing, identify and
+	  factory reset feedback. Blinks are short to save power.
+
+config APP_BOOT_FLASHES
+	int "Status LED: flashes at startup"
+	depends on APP_STATUS_LED
+	default 3
+	range 0 10
+	help
+	  Quick flashes when the firmware starts, as a sign of life after
+	  inserting the battery or flashing. 0 disables them.
+
+config APP_PRODUCT_NAME
+	string "Product name shown on the USB serial port"
+	default "Slim Button"
+
+config APP_FIRMWARE_VERSION
+	string "Firmware version shown on the USB serial port"
+	default "unknown"
+	help
+	  Set by sysbuild.cmake from git: the tag if HEAD is tagged,
+	  otherwise the short commit hash. Matter controllers get the same
+	  value as the software version string.
+
+config APP_USB_INFO
+	bool "Show the pairing code on the USB serial port"
+	depends on USBD_CDC_ACM_CLASS && UART_LINE_CTRL
+	depends on !CDC_ACM_SERIAL_INITIALIZE_AT_BOOT
+	default y
+	select CRC
+	help
+	  When a terminal opens the USB serial port, print the pairing code
+	  and QR code. USB is only enabled while USB power is present, so it
+	  costs no current on battery. Not available with the USB console
+	  (usb-logging.conf), which logs the pairing code instead.
+
+config APP_CRASH_RESTART
+	bool "Restart after a crash and report it on the next start"
+	depends on !RESET_ON_FATAL_ERROR
+	default y
+	help
+	  On a fatal error, record the reason and the faulting address, keep
+	  the pairing diagnostics history, and restart. The next start reports
+	  the crash on the USB serial port. Replaces CONFIG_RESET_ON_FATAL_ERROR;
+	  turn it off in debug builds to halt on fatal errors instead.
+
+config APP_USB_DIAG_LOG_SIZE
+	int "Pairing diagnostics history on the USB serial port [bytes]"
+	depends on APP_USB_INFO
+	default 4096
+	range 512 32768
+	help
+	  Pairing events since the device started are kept in RAM and printed
+	  whenever a terminal opens the USB serial port, so closing and
+	  reopening the terminal loses nothing. About 55 bytes per event;
+	  the oldest events are dropped when it is full.
+
+config APP_FACTORY_RESET_HOLD_MS
+	int "Reset pad: hold time for factory reset [ms]"
+	default 5000
+	range 1000 60000
+	help
+	  The factory reset pad (devicetree: `factory-reset-gpios` in the
+	  `zephyr,user` node) has to be held to GND continuously for this
+	  long. The pad is separate from the switch inputs, so no switch
+	  gesture can trigger a reset.
+
+endmenu
+
+config APP_USB_BOOTLOADER_RESET
+	bool "Reboot into the bootloader on a 1200 baud USB touch"
+	depends on USB_DEVICE_STACK_NEXT && UART_LINE_CTRL
+	help
+	  Development helper for builds with the USB console
+	  (usb-logging.conf). Opening and closing the USB serial port at
+	  1200 baud reboots into the Adafruit bootloader, so the board can be
+	  reflashed without pressing reset.
+
+choice APP_USB_BOOTLOADER_MODE
+	prompt "Bootloader mode entered on a 1200 baud touch"
+	depends on APP_USB_BOOTLOADER_RESET
+	default APP_USB_BOOTLOADER_MODE_SERIAL
+
+config APP_USB_BOOTLOADER_MODE_SERIAL
+	bool "Serial DFU only"
+	help
+	  For adafruit-nrfutil, which sends the touch itself:
+	    adafruit-nrfutil dfu serial --touch 1200 --singlebank ...
+	  More reliable than the USB drive on macOS, which can hang when
+	  copying large UF2 files.
+
+config APP_USB_BOOTLOADER_MODE_UF2
+	bool "UF2 USB drive"
+
+endchoice
+
+config APP_EVENT_QUEUE_SIZE
+	int "Application event queue size"
+	default 16
+
+endmenu
+
+# Matter over Thread defaults (same pattern as the nRF Connect SDK Matter
+# samples). They only take effect when CONFIG_CHIP is enabled.
+
+# Sleepy end device: the radio is off except for polling the parent.
+choice OPENTHREAD_NORDIC_LIBRARY_CONFIGURATION
+	default OPENTHREAD_NORDIC_LIBRARY_MTD
+endchoice
+
+choice OPENTHREAD_DEVICE_TYPE
+	default OPENTHREAD_MTD
+endchoice
+
+config CHIP_ENABLE_ICD_SUPPORT
+	default y
+
+config CHIP_ICD_LIT_SUPPORT
+	default y
+
+config CHIP_ICD_SIT_SLOW_POLL_LIMIT
+	default 5000
+
+config CHIP_ICD_REPORT_ON_ACTIVE_MODE
+	default y
+
+# 0 dBm is plenty for an end device next to its parent and keeps the TX peak
+# current low, which matters for coin cells.
+config OPENTHREAD_DEFAULT_TX_POWER
+	default 0
+
+source "$(ZEPHYR_CONNECTEDHOMEIP_MODULE_DIR)/config/nrfconnect/chip-module/Kconfig.features"
+source "$(ZEPHYR_CONNECTEDHOMEIP_MODULE_DIR)/config/nrfconnect/chip-module/Kconfig.defaults"
+source "$(ZEPHYR_NRF_MODULE_DIR)/samples/matter/common/src/Kconfig"
+
+source "Kconfig.zephyr"

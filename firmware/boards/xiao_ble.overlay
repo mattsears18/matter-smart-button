@@ -1,0 +1,105 @@
+/*
+ * SPDX-License-Identifier: MIT
+ *
+ * Seeed Studio XIAO nRF52840 (xiao_ble/nrf52840) in the slim two-pad button.
+ *
+ * Wiring. The internal pull-ups are used, no other parts are needed:
+ *
+ *   Light pad: both switches, in parallel, between D0 (P0.02) and GND
+ *   Fan pad:   both switches, in parallel, between D1 (P0.03) and GND
+ *   Battery:   red to BAT+, black to BAT- (pads on the back of the board)
+ *
+ * Never connect the battery to 3V3 or 5V.
+ *
+ * Factory reset: press F in a USB terminal, or hold D9 (P1.14) to GND for 5 s.
+ */
+
+#include <zephyr/dt-bindings/adc/nrf-saadc.h>
+
+/ {
+	/* Shown as the hardware version by Matter controllers. */
+	model = "Seeed XIAO nRF52840";
+
+	aliases {
+		status-led = &led2; /* blue */
+	};
+
+	switches {
+		compatible = "battery-switch,inputs";
+
+		/* Matter endpoint 1 */
+		light_pad {
+			gpios = <&gpio0 2 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "Light pad (D0)";
+			lockout-ms = <500>;
+		};
+
+		/* Matter endpoint 2. The long pause protects the fan motor. */
+		fan_pad {
+			gpios = <&gpio0 3 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "Fan pad (D1)";
+			lockout-ms = <4000>;
+		};
+	};
+
+	zephyr,user {
+		factory-reset-gpios = <&gpio1 14 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+
+		/* On-board battery circuit, see src/core/battery.c. */
+		io-channels = <&adc 7>;
+		battery-divider-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
+		fast-charge-gpios = <&gpio0 13 GPIO_ACTIVE_LOW>;
+		charging-gpios = <&gpio0 17 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+	};
+};
+
+&adc {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	/*
+	 * P0.31, a third of the battery voltage. The divider's source resistance
+	 * is about 340 kOhm, which needs the 40 us acquisition time.
+	 */
+	channel@7 {
+		reg = <7>;
+		zephyr,gain = "ADC_GAIN_1_6";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 40)>;
+		zephyr,input-positive = <NRF_SAADC_AIN7>;
+		zephyr,resolution = <12>;
+		zephyr,oversampling = <4>;
+	};
+};
+
+/*
+ * USB serial port showing the pairing code (src/core/usb_info.c). USB is
+ * only enabled while USB power is present. The output fits into the TX
+ * FIFO, so a terminal that stops reading can't block the application.
+ */
+&board_cdc_acm_uart {
+	tx-fifo-size = <2048>;
+	rx-fifo-size = <64>;
+};
+
+/* XIAO nRF52840 ships with SoftDevice S140 v7: the application starts at 0x27000. */
+#define UF2_APP_START 0x27000
+#include "uf2_matter_layout.dtsi"
+
+/* Peripherals that are not used; disabling them avoids idle current. */
+&uart0 {
+	status = "disabled";
+};
+
+&i2c1 {
+	status = "disabled";
+};
+
+&spi2 {
+	status = "disabled";
+};
+
+&pwm0 {
+	status = "disabled";
+};
