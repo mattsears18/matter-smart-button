@@ -24,7 +24,7 @@ Build one button all the way through before you start another. Do the steps in o
 - 1 Adafruit 1578 lithium battery, 3.7 V 500 mAh
 - 4 B3F-4000 tactile switches, Aratas (formerly Omron Components)
 - 4 M3x8 pan head Phillips screws (BFirst Industrial MPMS 003 0008 PH)
-- 4 #8 countersunk wall screws with anchors, for step 9
+- 4 #8 countersunk wall screws with anchors for step 9, or 8 if the wall isn't flat
 
 The screws go into printed threads, about 5 mm deep. Nobody has tested how well those threads hold, so stop turning as soon as a screw is snug. Don't use ordinary threadlocker, because it can crack some plastics.
 
@@ -189,15 +189,16 @@ Leave it on the bench for a week, out of children's reach. Open it to check the 
 
 ## Step 9: Put it on the wall
 
-Do parts 1 to 4 with the bare back plate, before any electronics go in.
+Do parts 1 to 5 with the bare back plate, before any electronics go in.
 
 1. Choose a spot at least 1 m (3 ft) from a crib or bed. Check the wall for cables and pipes, and keep away from the areas above, below and beside switches and outlets.
-2. Hold a ruler across the spot in several directions. The wall must be flat, and nothing may stick out behind the battery, such as a screw head, a nail, an anchor or rough plaster. The back plate is only 1 mm thick there. Sand down any bumps and fill any hollows, or choose another spot.
-3. Hold the bare back plate level with the USB-C end down, and mark its four holes.
-4. Drill the holes and fit the anchors flush with the wall, unless a screw goes into a stud. Test all four screws by hand. Their heads must sit flush, and the plate must lie flat without rocking or bending.
-5. Once the button has passed everything above, take the front off. Cover the battery with stiff card, then drive the four wall screws by hand. Never use a power driver near the battery.
-6. Remove the card. Hook the top edge of the front over the back plate, then fit the four case screws until they're snug.
-7. Pull firmly at each edge. Nothing should move.
+2. Hold a straight ruler across the spot in several directions. Nothing may stick out behind the plate, such as a screw head, a nail, an anchor or rough plaster. The plate is only 1 mm thick behind the battery. Sand down any bumps, or choose another spot.
+3. Try to slide two sheets of paper together under the ruler. If they fit anywhere, the wall isn't flat enough for four screws, so use all eight. If you're not sure, use all eight.
+4. Hold the bare back plate level with the USB-C end down. Mark the four corner holes, or all eight.
+5. Drill the holes and fit the anchors flush with the wall, unless a screw goes into a stud. Test every screw by hand. Their heads must sit flush, and the plate must lie flat without rocking or bending.
+6. Once the button has passed everything above, take the front off. Cover the battery with stiff card, then drive the wall screws by hand. Keep every wire out from under the screw heads. Never use a power driver near the battery.
+7. Remove the card. Hook the top edge of the front over the back plate, then fit the four case screws until they're snug.
+8. Pull firmly at each edge. Nothing should move.
 
 **Charging it on the wall**
 

@@ -1,0 +1,95 @@
+{
+ "title": "Lean on the light pad, no wall behind",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "0.5 mm",
+ "body": "backplate",
+ "inputs": [
+  "board.ysize"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1bpg0v02166136261;axis=z;parts=7n5jg,1,1 czyni,4,4 kqsqs,1,1 qusya,1,1 rrmd8,4,4 stak5,1,1 sz857,1,1;7n5jg:contact=-31.7,31.7,-31.7,31.7 -54,59.7,-54,59.7 0,7.4,0,7.4;czyni:contact=-31.7,31.7,-31.7,-22.9,17.1,24,-24,-17.1,22.9,31.7 -54,59.7,-53.8,-53.8,6.1,6.1,-43.5,-43.5,11.9,11.9 0,7.4,1.3,1.3,1.3,1.3,7.1,7.1,7.1,7.1;kqsqs:contact=-31.7,31.7,-31.5,31.5 -54,59.7,-40,4 0,7.4,5.3,7.4;qusya:contact=-31.7,31.7,-8.9,8.9 -54,59.7,-54,-31.5 0,7.4,1.6,6.1;rrmd8:contact=-31.7,31.7,-28,-28,16,16,-16,-16,28,28 -54,59.7,-24.2,-24.2,29.8,29.8,-11.8,-11.8,42.2,42.2 0,7.4,2.2,2.2,2.2,2.2,7.4,7.4,7.4,7.4;stak5:contact=-31.7,31.7,-15,15 -54,59.7,18,54 0,7.4,1,6.1;sz857:contact=-31.7,31.7,-31.5,31.5 -54,59.7,14,58 0,7.4,5.3,7.4;7n5jg:material=PETG;board.ysize @ board.ysize:mm1:4.5 @ board.ysize=4.5;7n5jg:layout=8000,0,0,4,4.4,63.4,113.7,7.4;sz857:layout=2770,0,0,36,7.8,63.4,113.7,7.4;qusya:layout=400,0,0,-42.8,3.9,63.4,113.7,7.4;#=dkcnic",
+  "touches": "0=1;0:7n5jg=1;1=1;1:7n5jg=1;2=1;2:7n5jg=1;3=1;3:7n5jg=1;4=1;4:7n5jg=1;5=1;5:7n5jg=1;6=1;6:7n5jg=1;7=1;7:7n5jg=1;8=1;8:7n5jg=1;8:sz857=1;9=1;9:7n5jg=1;9:sz857=1",
+  "strength": "formed=",
+  "answer": "source=d1bpg0v02166136261;axis=z;solid=2598011325;strength=2837195585;up=[0,1,0];asked=2897754907;seconds=73"
+ },
+ "partBox": [
+  [-31.7,-54,0],
+  [31.7,59.7,7.4]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Upper left screw",
+   "faces": [
+    "wall_screws hole [0,0,1] from [-25.15,48.25,0] to [-20.65,52.75,1.45] 0t7z-zgqg-101-7rfi-r0m4-@gi29"
+   ]
+  },
+  {
+   "name": "Upper right screw",
+   "faces": [
+    "wall_screws hole [0,0,1] from [20.65,48.25,0] to [25.15,52.75,1.45] 0t7z-ukzo-101-bqyp-uhil-@8xi2"
+   ]
+  },
+  {
+   "name": "Lower left screw",
+   "faces": [
+    "wall_screws hole [0,0,1] from [-25.15,-34.75,0] to [-20.65,-30.25,1.45] 0t7z-jq2y-101-zpo3-0mwm-@vu65"
+   ]
+  },
+  {
+   "name": "Lower right screw",
+   "faces": [
+    "wall_screws hole [0,0,1] from [20.65,-34.75,0] to [25.15,-30.25,1.45] 0t7z-6bge-101-lgkk-paiv-@amx2"
+   ]
+  },
+  {
+   "name": "Middle left screw",
+   "faces": [
+    "wall_screws hole [0,0,1] from [-25.15,19.25,0] to [-20.65,23.75,1.45] 0t7z-pvfi-101-zpo3-uhil-@0jqb"
+   ]
+  },
+  {
+   "name": "Middle right screw",
+   "faces": [
+    "wall_screws hole [0,0,1] from [20.65,19.25,0] to [25.15,23.75,1.45] 0t7z-lawa-101-lgkk-r0m4-@ep7g"
+   ]
+  },
+  {
+   "name": "Fan upper left screw",
+   "faces": [
+    "wall_screws hole [0,0,1] from [-25.15,-5.75,0] to [-20.65,-1.25,1.45] 0t7z-9zj8-101-7rfi-paiv-@30wv"
+   ]
+  },
+  {
+   "name": "Fan upper right screw",
+   "faces": [
+    "wall_screws hole [0,0,1] from [20.65,-5.75,0] to [25.15,-1.25,1.45] 0t7z-ns0o-101-bqyp-0mwm-@4s88"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rim",
+   "faces": [
+    "stop_rims flat [0,0,1] from [-31.2,14.3,4.8] to [31.2,57.7,4.8] 0t7z-5d2p-15-f1op-t5me-@u9bc"
+   ],
+   "force": [0,0,"-72 N"],
+   "supports": false
+  },
+  {
+   "name": "Inner walls",
+   "faces": [
+    "cage_walls flat [0,0,1] from [-17,42.8,7.4] to [-15.4,53,7.4] 0t7z-qo1k-100-c6dk-zd0p-@35w0",
+    "cage_walls flat [0,0,1] from [15.4,42.8,7.4] to [17,53,7.4] 0t7z-m3ic-100-kmpx-9too-@35w0",
+    "cage_walls flat [0,0,1] from [-17,19,7.4] to [-15.4,29.2,7.4] 0t7z-96x6-100-9too-kmpx-@35w0",
+    "cage_walls flat [0,0,1] from [15.4,19,7.4] to [17,29.2,7.4] 0t7z-mzem-100-zd0p-c6dk-@35w0"
+   ],
+   "force": [0,0,"-40 N"],
+   "supports": false
+  }
+ ]
+}

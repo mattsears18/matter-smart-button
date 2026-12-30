@@ -60,7 +60,7 @@ The board's USB-C port sits open and flush in the bottom edge of the case.
 
 | Simulated load | Result |
 |---|---|
-| Push a plug in, 60 N | Pass, safety factor 2.8 |
+| Push a plug in, 60 N | Pass, safety factor 3.2 |
 | Pull a plug out, 40 N | Pass, 2.1 |
 | Knock a plug sideways, 40 N | Pass, 5.1 |
 | Pull a plug away from the wall, 40 N | Pass, 2.4 |
@@ -71,14 +71,16 @@ The target is 2. A USB-C plug is normally rated to pull out at 20 N or less, so 
 
 **Room over the battery:** with the pad fully pressed, the model leaves 1.35 mm above the largest battery this case allows. A 112 N lean bends the pad about 0.34 mm. Scaled up by hand to 250 N, that would be about 0.8 mm, which leaves some room for tape and swelling. That has not been simulated successfully or tested.
 
-**The wall has to be flat.** The back plate is 2 mm thick, and 1 mm behind the battery. Two worst-case runs failed:
+**An uneven wall needs more screws.** The back plate is 2 mm thick, and 1 mm behind the battery. It has eight wall screw holes: four at the corners for a flat wall, and four inner ones for a wall that isn't flat. These runs have no wall touching the plate, only the screws:
 
 | Simulated load on the back plate | Result |
 |---|---|
-| 112 N lean on the light pad with no wall touching the plate, only the four screws | Fail, safety factor 0.7. It could crack. |
-| 30 N bump from the wall behind the battery | Fail, 1.5 |
+| 112 N lean on the light pad, four corner screws | Fail, safety factor 0.7. It could crack. |
+| 112 N lean on the light pad, all eight | Pass, 5.9 |
+| 112 N lean on the fan pad, all eight | Pass, 2.6 |
+| 30 N bump from the wall behind the battery, all eight | Fail, 1.9 at most |
 
-On a flat wall the plate rests against the wall, which is meant to take the load. A thicker floor behind the battery (1.5 mm) didn't help the first case, so the guide asks for a flat wall instead.
+On a flat wall the plate rests against the wall, which is meant to take the load. By a rough estimate, four screws keep their margin if the wall is flat to about 0.2 mm, or two sheets of paper. Six screws weren't enough for the fan pad (1.2). Extra screws don't help with a bump, so nothing may stick out of the wall behind the battery.
 
 These runs assume PETG. They don't cover screw threads, wall anchors, repeated use or a poor print. The tool warns that a poor print could fall below the target on several of them.
 

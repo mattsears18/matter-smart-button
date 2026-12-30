@@ -17,7 +17,7 @@ All from DigiKey, on December 30, 2026. **The total paid was $61.61 delivered, o
 
 | Part | Per button | Estimated price | Notes |
 |---|---|---|---|
-| #8 countersunk screws with anchors | 4 | $2.98 per set of 4 | For the wall. Heads up to 8.8 mm wide. Not in the total above. |
+| #8 countersunk screws with anchors | 4 on a flat wall, 8 if it isn't flat | $2.98 per set of 4 | For the wall. Heads up to 8.8 mm wide. Not in the total above. |
 
 ## Tools and supplies
 

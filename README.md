@@ -64,7 +64,7 @@ These are for mounting the button on the wall, and they aren't in the total abov
 
 | Part | Per button | Estimated price | For two buttons |
 |---|---|---|---|
-| #8 countersunk wall screws with anchors, heads up to 8.8 mm wide | 4 | $2.98 per button | $5.96 |
+| #8 countersunk wall screws with anchors, heads up to 8.8 mm wide | 4 on a flat wall, 8 if it isn't flat | $2.98 per set of 4 | $5.96, or $11.92 for 8 each |
 
 **Tools and supplies**
 
@@ -86,7 +86,7 @@ To print the light and fan buttons in another color, use [slim-case-body-only.3m
 - **Material:** PETG. PLA is only for checking the fit. Don't put a battery in a PLA case or mount one on the wall.
 - **Layer height:** 0.2 mm
 - **Supports:** none
-- **Time and material:** about 4.5 hours and 56 g on a Prusa MK3S
+- **Time and material:** about 4 hours 40 minutes and 56 g on a Prusa MK3S
 
 To look at a part first, open its STL. GitHub shows it in a 3D viewer:
 [case front](slim-case/print/case-front.stl) · [back plate](slim-case/print/back-plate.stl) · [light pad](slim-case/print/light-pad.stl) · [fan pad](slim-case/print/fan-pad.stl)
@@ -129,7 +129,7 @@ This is meant for a wall that small children can reach, so its safety matters mo
 - **Charging cord:** a cord within a child's reach is a strangling risk. Only plug it in with an adult there, and put it away afterward. Mount the button at least 1 m (3 ft) from a crib or bed.
 - **Open port:** the port has no cover, so a child can poke things into it or plug in a cable. By the board's schematic, an unplugged port carries almost no voltage, but nobody has measured that. Crumbs or liquid could ruin the port. If anything gets into it, don't charge it.
 - **Hard pulls on the cord:** in simulation, the case held a 40 N (9 lb) pull with about twice the strength needed. A harder yank has less margin and could break the case or the port.
-- **Mounting:** use all four wall screws, with anchors or a stud, on a flat wall. Nothing may stick out of the wall behind the battery, because the plate is only 1 mm thick there.
+- **Mounting:** on a flat wall, use the four corner wall screws. If the wall isn't flat, use all eight, because a hard lean could crack the back plate where there's a gap behind it. Use anchors or a stud. Nothing may stick out of the wall behind the battery, because the plate is only 1 mm thick there.
 - **No button batteries:** please don't swap one in.
 
 Have someone qualified check the design and your build before it goes anywhere near a child.

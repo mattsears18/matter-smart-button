@@ -18,7 +18,7 @@ part "Back plate" {
   // why: a pad that is slapped or leaned on lands on this rim, which passes the load to
   // the wall and is meant to keep it off the switches and the battery.
   sketch rim_plan on xy {
-    light_rim = rect(62.4 mm, 43.4 mm, center: [0, light_y], corner: 5.2 mm) - rect(57.4 mm, 38.4 mm, center: [0, light_y], corner: 2.7 mm) - rect(16 mm, 6 mm, center: [0, light_y - 20.5 mm])
+    light_rim = rect(62.4 mm, 43.4 mm, center: [0, light_y], corner: 5.2 mm) - rect(57.4 mm, 38.4 mm, center: [0, light_y], corner: 2.7 mm) - rect(16 mm, 6 mm, center: [0, light_y - 20.5 mm]) - rect(4 mm, 6 mm, center: [-15 mm, light_y - 20.5 mm]) - rect(4 mm, 6 mm, center: [15 mm, light_y - 20.5 mm])
     fan_rim = rect(62.4 mm, 43.4 mm, center: [0, fan_y], corner: 5.2 mm) - rect(57.4 mm, 38.4 mm, center: [0, fan_y], corner: 2.7 mm) - rect(36 mm, 6 mm, center: [0, fan_y + 20.5 mm]) - rect(20.6 mm, 6 mm, center: [0, fan_y - 20.5 mm])
     outline = light_rim + fan_rim
   }
@@ -48,10 +48,11 @@ part "Back plate" {
   }
   cage_walls = extrude(cage_plan, 7.4 mm)
 
-  // why: four wall screws, all covered once the front is on.
-  sketch wall_pad_plan on xy { outline = repeat(circle(d: 11 mm), at: [[-22.9 mm, light_y + 14.5 mm], [22.9 mm, light_y + 14.5 mm], [-22.9 mm, fan_y - 14.5 mm], [22.9 mm, fan_y - 14.5 mm]]) }
+  // why: eight wall screw holes, all covered once the front is on. The four corner ones are for a flat
+  // wall. The four inner ones are for a wall that is not flat, where a hard lean could crack the plate.
+  sketch wall_pad_plan on xy { outline = repeat(circle(d: 11 mm), at: [[-22.9 mm, light_y - 14.5 mm], [22.9 mm, light_y - 14.5 mm], [-22.9 mm, light_y + 14.5 mm], [22.9 mm, light_y + 14.5 mm], [-22.9 mm, fan_y + 14.5 mm], [22.9 mm, fan_y + 14.5 mm], [-22.9 mm, fan_y - 14.5 mm], [22.9 mm, fan_y - 14.5 mm]]) }
   wall_pads = extrude(wall_pad_plan, 3.6 mm)
-  wall_screws = hole(wall_pads.end, at: [[-22.9 mm, light_y + 14.5 mm], [22.9 mm, light_y + 14.5 mm], [-22.9 mm, fan_y - 14.5 mm], [22.9 mm, fan_y - 14.5 mm]], d: 4.5 mm, countersink_d: 8.8 mm)
+  wall_screws = hole(wall_pads.end, at: [[-22.9 mm, light_y - 14.5 mm], [22.9 mm, light_y - 14.5 mm], [-22.9 mm, light_y + 14.5 mm], [22.9 mm, light_y + 14.5 mm], [-22.9 mm, fan_y + 14.5 mm], [22.9 mm, fan_y + 14.5 mm], [-22.9 mm, fan_y - 14.5 mm], [22.9 mm, fan_y - 14.5 mm]], d: 4.5 mm, countersink_d: 8.8 mm)
 
   // Posts take the two case screws.
   sketch post_plan on xy { outline = rect(12 mm, 7.9 mm, center: [-20 mm, -44.95 mm], corner: 1 mm) + rect(12 mm, 7.9 mm, center: [20 mm, -44.95 mm], corner: 1 mm) }
