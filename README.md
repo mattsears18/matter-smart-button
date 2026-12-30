@@ -43,23 +43,31 @@ The case also assumes the circuit board is 4.5 mm tall, because the maker doesn'
 
 ## Parts and prices
 
-This is everything a finished button needs. The four DigiKey items are the exact parts ordered, enough for two buttons.
+**The electronics for two buttons cost $61.61 delivered, or about $31 each.** That's what was really paid at DigiKey on December 30, 2026, including shipping, tariff and sales tax. Prices can change, and shipping and tax depend on where you live.
 
-| Part | Part number | Per button | Unit price | One button | Two buttons |
+| Part | Part number | Per button | Ordered for two | Unit price | Cost |
 |---|---|---|---|---|---|
-| Seeed Studio XIAO nRF52840 board | 102010448, DigiKey [1597-102010448-ND](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/102010448/16652893) | 1 | $10.38 | $10.38 | $20.76 |
-| Lithium battery, 3.7 V 500 mAh | Adafruit 1578, DigiKey [1528-1841-ND](https://www.digikey.com/en/products/detail/adafruit-industries-llc/1578/5054539) | 1 | $7.95 | $7.95 | $15.90 |
-| Tactile switch, Aratas (formerly Omron Components) | B3F-4000, DigiKey [SW411-ND](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/B3F-4000/63961) | 4 | $0.58 | $2.32 | $4.64 |
-| M3 x 8 mm pan head Phillips screws, **bench testing only** | BFirst Industrial MPMS 003 0008 PH, DigiKey [H743-ND](https://www.digikey.com/product-detail/en/b-f-fastener-supply/MPMS-003-0008-PH/H743-ND/274954) | 4 | $5.17 per 100 | $5.17 | $5.17 |
-| **M3 x 10 mm button head screws, for the finished button** | ISO 7380, heads up to 5.7 mm wide, [100-pack at Lowe's](https://www.lowes.com/search?searchTerm=M3+button+head+socket+cap+screw+10mm) | 4 | $11.99 per 100 | $11.99 | $11.99 |
-| #8 countersunk wall screws with anchors | Any brand, heads up to 8.8 mm wide | 4 | $2.98 per set of 4 | $2.98 | $5.96 |
-| PETG filament | Any brand | About 56 g | $25 per kg, assumed | $1.40 | $2.80 |
-| Insulated wire, about 30 AWG | Any brand | Short lengths | Not priced | | |
-| **Total** | | | | **$42.19** | **$67.22** |
+| Seeed Studio XIAO nRF52840 board | 102010448, DigiKey [1597-102010448-ND](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/102010448/16652893) | 1 | 2 | $10.38 | $20.76 |
+| Lithium battery, 3.7 V 500 mAh | Adafruit 1578, DigiKey [1528-1841-ND](https://www.digikey.com/en/products/detail/adafruit-industries-llc/1578/5054539) | 1 | 2 | $7.95 | $15.90 |
+| Tactile switch, Aratas (formerly Omron Components) | B3F-4000, DigiKey [SW411-ND](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/B3F-4000/63961) | 4 | 8 | $0.58 | $4.64 |
+| M3 x 8 mm pan head Phillips screws, **bench testing only** | BFirst Industrial MPMS 003 0008 PH, DigiKey [H743-ND](https://www.digikey.com/product-detail/en/b-f-fastener-supply/MPMS-003-0008-PH/H743-ND/274954) | 4 | 100 | $5.17 per 100 | $5.17 |
+| Parts subtotal | | | | | $46.47 |
+| Shipping | | | | | $8.49 |
+| Tariff and sales tax | | | | | $6.65 |
+| **Total paid** | | | | | **$61.61** |
 
-Prices are from December 30, 2026, and can change. The M3 x 10 mm screw and wall screw prices came from saved store pages, not live ones. The filament price is an assumption, so use your own.
+### Still needed for a finished button
 
-**The totals leave out** shipping, tax, tariff, wire and tools. Both kinds of case screw come in packs of 100, so one pack of each covers both buttons. The four DigiKey items alone come to $25.82 for one button or $46.47 for two.
+These aren't in the total above. The prices are estimates, and you may already have some of them.
+
+| Part | Per button | Estimated price | For two buttons |
+|---|---|---|---|
+| **M3 x 10 mm button head screws**, ISO 7380, heads up to 5.7 mm wide | 4 | [$11.99 for a 100-pack at Lowe's](https://www.lowes.com/search?searchTerm=M3+button+head+socket+cap+screw+10mm) | $11.99 |
+| #8 countersunk wall screws with anchors, heads up to 8.8 mm wide | 4 | $2.98 per button | $5.96 |
+| PETG filament | About 56 g | About $1.40 per button, assuming $25 per kg | $2.80 |
+| Insulated wire, about 30 AWG | Short lengths | Not priced | |
+
+Bought new, these extras come to about $20.75 for two buttons, before tax and without the wire. The screw prices came from saved store pages, not live ones.
 
 **The 8 mm screws are for bench testing only.** The finished button needs the M3 x 10 mm button heads. The [parts list](docs/parts-list.md) explains why.
 

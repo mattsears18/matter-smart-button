@@ -1,10 +1,10 @@
 # Parts list
 
-These are the exact parts ordered for this button, enough for two. The [README](../README.md#parts-and-prices) has the cost of a whole button, for one and for two. The design hasn't been tested on real hardware yet.
+These are the exact parts ordered for this button, enough for two. The design hasn't been tested on real hardware yet.
 
 ## Ordered
 
-All from DigiKey. Prices are from December 30, 2026, don't include shipping, tax or tariff, and can change.
+All from DigiKey, on December 30, 2026. **The total paid was $61.61 delivered, or about $31 per button:** $46.47 for the parts, $8.49 for shipping, and $6.65 for tariff and sales tax. The prices in the table are before shipping, tariff and tax, and can change.
 
 | Part | Maker and part number | DigiKey part number | Per button | Ordered | Price | Notes |
 |---|---|---|---|---|---|---|
@@ -13,16 +13,18 @@ All from DigiKey. Prices are from December 30, 2026, don't include shipping, tax
 | Tactile switch, 12 x 12 x 4.3 mm | Aratas (formerly Omron Components) B3F-4000 | [SW411-ND](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/B3F-4000/63961) | 4 | 8 | $0.58 each | Trim the legs to 1.4 mm. The design files call it by its Omron name. |
 | M3 x 0.5, 8 mm pan head Phillips machine screw | BFirst Industrial MPMS 003 0008 PH | [H743-ND](https://www.digikey.com/product-detail/en/b-f-fastener-supply/MPMS-003-0008-PH/H743-ND/274954) | 4 | 100 | $5.17 per 100 | **Bench testing only.** See below. |
 
-## Also needed, not in that order
+## Still needed for a finished button
+
+These aren't in the total above, and the prices are estimates.
 
 | Part | Per button | Price | Notes |
 |---|---|---|---|
 | **M3 x 10 mm button head screws, for the finished button** | 4 | [$11.99 per 100 at Lowe's](https://www.lowes.com/search?searchTerm=M3+button+head+socket+cap+screw+10mm) | ISO 7380, heads up to 5.7 mm wide. |
 | #8 countersunk screws with anchors | 4 | $2.98 per set of 4 | For the wall. Heads up to 8.8 mm wide. |
-| PETG filament | About 56 g | $1.40, assuming $25 per kg | PLA is fine for checking the fit. |
+| PETG filament | About 56 g | About $1.40, assuming $25 per kg | PLA is fine for checking the fit. |
 | Insulated wire, about 30 AWG | Short lengths | Not priced | Space in the case is tight, so thicker wire may not fit. |
 
-The two screw prices came from saved store pages, not live ones.
+Bought new, these extras come to about $20.75 for two buttons, before tax and without the wire. The screw prices came from saved store pages, not live ones.
 
 **Why the M3 x 8 mm screws are only for the bench:** the heads stick out about 0.3 mm, about 30% less thread holds the case shut, and any Phillips screwdriver opens them. Fit the M3 x 10 mm button heads before the button goes on a wall.
 
