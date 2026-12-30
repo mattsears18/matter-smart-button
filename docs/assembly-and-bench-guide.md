@@ -13,6 +13,7 @@ Build one button all the way through before you start another. Do the steps in o
 - [Step 6: Measure the sleep current](#step-6-measure-the-sleep-current)
 - [Step 7: Solder the red wire and charge](#step-7-solder-the-red-wire-and-charge)
 - [Step 8: Put the case together on the bench](#step-8-put-the-case-together-on-the-bench)
+- [Step 9: Put it on the wall](#step-9-put-it-on-the-wall)
 - [Never tried on real hardware](#never-tried-on-real-hardware)
 
 ## Before you start
@@ -22,13 +23,14 @@ Build one button all the way through before you start another. Do the steps in o
 - 1 Seeed Studio XIAO nRF52840 board (102010448)
 - 1 Adafruit 1578 lithium battery, 3.7 V 500 mAh
 - 4 B3F-4000 tactile switches, Aratas (formerly Omron Components)
-- 5 M3x8 pan head Phillips screws (BFirst Industrial MPMS 003 0008 PH): four close the case and one holds the port cover
+- 4 M3x8 pan head Phillips screws (BFirst Industrial MPMS 003 0008 PH)
+- 4 #8 countersunk wall screws with anchors, for step 9
 
-The screws go into printed threads, about 5 mm deep in the case and 4 mm at the port cover. Nobody has tested how well those threads hold, so stop turning as soon as a screw is snug.
+The screws go into printed threads, about 5 mm deep. Nobody has tested how well those threads hold, so stop turning as soon as a screw is snug. Don't use ordinary threadlocker, because it can crack some plastics.
 
 **Tools**
 
-- Mac, and a USB-C cable that carries data, with a plug housing no bigger than 12.35 x 6.5 mm
+- Mac, and a USB-C cable that carries data
 - iPhone, and a Thread home hub: HomePod mini, HomePod (2nd generation) or a Thread-capable Apple TV 4K
 - Fine-tip soldering iron, thin solder, flux, tweezers, flush cutters
 - Multimeter with a continuity beep and a mA range
@@ -37,7 +39,7 @@ The screws go into printed threads, about 5 mm deep in the case and 4 mm at the 
 - A clear, non-flammable surface for battery work
 - Optional: Nordic Power Profiler Kit II, the only way here to confirm battery life
 
-**Files:** [`slim-button-xiao-nrf52840-draft-1.uf2`](../firmware/untested-draft/slim-button-xiao-nrf52840-draft-1.uf2), and the [case parts](../slim-case/print). The right case has an opening in its top edge for USB-C. An older print without it is out of date.
+**Files:** [`slim-button-xiao-nrf52840-draft-1.uf2`](../firmware/untested-draft/slim-button-xiao-nrf52840-draft-1.uf2), and the [case parts](../slim-case/print). The right case has an opening in its bottom edge for USB-C. An older print without it is out of date.
 
 ## Step 1: Load the firmware
 
@@ -78,7 +80,7 @@ Unplug USB before soldering. Each button uses four switches.
 
 1. On each switch, find two legs that beep **only while it is pressed**. Two diagonal legs normally do. Use those two.
 2. Trim the legs to 1.4 mm. Wear glasses, because the ends fly.
-3. Cut the wires to suit the case: light switches at the left and right of the top pad, fan switches at the left and right of the bottom pad, board behind the top pad.
+3. Cut the wires to suit the case: light switches at the left and right of the top pad, fan switches at the left and right of the bottom pad, board behind the bottom pad.
 4. Solder the wires. The two switches of each pair are wired side by side, so either one works:
 
    | Switches | One leg to | Other leg to |
@@ -102,17 +104,17 @@ Unplug USB before soldering. Each button uses four switches.
 The maker doesn't give the board's height, so the design assumes 4.5 mm.
 
 1. Measure the board from its underside to the top of the USB socket.
-2. Dry-fit the board on the back plate with its tape and wires, USB socket facing the top edge. Measure from the floor of its pocket to the top of the socket.
+2. Dry-fit the board on the back plate with its tape and wires, USB socket facing the bottom edge. Measure from the floor of its pocket to the top of the socket.
 3. Measure the battery without squeezing it.
 4. Drop a screw into each recess of the case front.
-5. Lay the case front over the back plate and board, and plug your USB-C cable in through the top edge. Take it apart again afterward.
+5. Lay the case front over the back plate and board, and plug your USB-C cable in through the bottom edge. Take it apart again afterward.
 
 | Check | Pass | Stop |
 |---|---|---|
 | Board alone | 4.5 mm or less | Over 4.5 mm, unless the next check passes |
-| Board with tape and wires | 5.0 mm or less | Over 5.0 mm: the light pad could press on it |
+| Board with tape and wires | 5.0 mm or less | Over 5.0 mm: the fan pad could press on it |
 | Battery | 30 x 36 x 5.05 mm or smaller | Any side larger |
-| USB-C plug | Goes all the way in without touching the case | It catches: try a slimmer cable, or fix the board height |
+| USB-C plug | Goes all the way in, and the socket is flush with the edge | It catches or stops short: fix the board height or position |
 | Screw heads | Drop in and turn freely, and sit below the surface | They bind: open the recess by hand with a 1/4 inch drill bit |
 
 The battery's own wires may be too thick to run under the board. Put only the bare end on the pad, with the insulated part beyond the board's edge. If that isn't possible, stop.
@@ -157,19 +159,18 @@ This only catches big problems. One year needs an average of 0.03 mA (30 µA) or
 
 ## Step 8: Put the case together on the bench
 
-Unplug USB. Don't mount it on the wall yet.
+Unplug USB. Don't mount it on the wall yet. Before you put any electronics in, do the marking and drilling in [step 9](#step-9-put-it-on-the-wall).
 
 1. Before fitting the parts, turn a screw into each of the four back plate holes once, slowly, to check the printed threads. Stop turning as soon as it's snug.
-2. Tape the battery into its pocket behind the fan pad with thin tape. Don't use foam.
-3. Tape the board between its two walls behind the light pad, with the USB socket facing the top edge. The board should touch the stops at both ends. Keep the battery wires and joints away from the opening.
+2. Tape the battery into its pocket behind the light pad with thin tape. Don't use foam.
+3. Tape the board between its two walls behind the fan pad, with the USB socket facing the bottom edge. The board should touch the stops at both ends. Keep the battery wires and joints away from the opening.
 4. Set the four switches on their blocks. Run every wire through the gaps, with none crossing the battery, a block or a rim.
 5. Lay the case front face down and drop in both pads from behind: the sun at the top, the fan at the bottom.
 6. Hook the back plate's two tabs under the top edge, then lower the rest. It should close with finger pressure.
 7. Fit the two bottom screws, then one on each side. Stop when snug.
-8. Put the port cover over the opening in the top edge and fit the fifth screw. Stop when snug.
-9. Loosen that screw about two and a half turns, swing the cover aside and plug in USB. Then unplug it, swing the cover back and tighten it.
+8. Plug USB in and out a few times. With it unplugged, measure volts between the metal shell of the port and the pads inside it, if your probes fit without touching two pads at once. It should read close to 0.
 
-**Pass:** the case closes without bulging, both pads click and spring back, and 10 presses on each pad work. A gentle pull at each edge opens no gap. The port cover doesn't move by hand when its screw is snug.
+**Pass:** the case closes without bulging, both pads click and spring back, and 10 presses on each pad work. A gentle pull at each edge opens no gap.
 
 **Stop:** if it needs force, open it and find the trapped wire. Forcing it can crush the battery. If a screw keeps turning, its printed thread has stripped, so reprint the back plate.
 
@@ -177,13 +178,39 @@ Leave it on the bench for a week, out of children's reach. Open it to check the 
 
 **Before it goes in the nursery**
 
-- [ ] All five M3x8 screws snug, with their heads below the surface
+- [ ] All four M3x8 screws snug, with their heads below the surface
 - [ ] USB-C plugs in and out with the case closed, and the board doesn't shift
 - [ ] Case printed in PETG, the material used in the strength estimate
 - [ ] Average current confirmed at 30 µA or less, or you accept charging it more often
 - [ ] Low battery warning, shutdown and restart on USB all seen working
 - [ ] A week on the bench with no faults, and a firm pull doesn't open it
+- [ ] A spot chosen at least 1 m (3 ft) from a crib or bed
 - [ ] Design and build checked by someone qualified
+
+## Step 9: Put it on the wall
+
+Do parts 1 to 4 with the bare back plate, before any electronics go in.
+
+1. Choose a spot at least 1 m (3 ft) from a crib or bed. Check the wall for cables and pipes, and keep away from the areas above, below and beside switches and outlets.
+2. Hold a ruler across the spot in several directions. The wall must be flat, and nothing may stick out behind the battery, such as a screw head, a nail, an anchor or rough plaster. The back plate is only 1 mm thick there. Sand down any bumps and fill any hollows, or choose another spot.
+3. Hold the bare back plate level with the USB-C end down, and mark its four holes.
+4. Drill the holes and fit the anchors flush with the wall, unless a screw goes into a stud. Test all four screws by hand. Their heads must sit flush, and the plate must lie flat without rocking or bending.
+5. Once the button has passed everything above, take the front off. Cover the battery with stiff card, then drive the four wall screws by hand. Never use a power driver near the battery.
+6. Remove the card. Hook the top edge of the front over the back plate, then fit the four case screws until they're snug.
+7. Pull firmly at each edge. Nothing should move.
+
+**Charging it on the wall**
+
+The port is open, so plug a USB-C cable straight into the bottom edge.
+
+- Stay with it the whole time, about 5 to 7 hours from empty, or unplug it when you leave. Keep children out of the room, because a hanging cord can strangle a child.
+- Unplug it at once if the case gets warm, bulges or smells.
+- Pull on the plug, not the cord. A hard yank on the cord has less strength margin than the rest of the case.
+- Put the cord away as soon as you're done, and never leave one plugged in within a child's reach.
+- Check that all four case screws are snug. If one is loose or keeps turning, take the button down.
+- If crumbs, liquid or anything else gets into the port, don't charge it.
+
+**Taking it down:** unplug it, take the front off, and cover the battery with stiff card before you loosen the wall screws.
 
 ## Never tried on real hardware
 
@@ -194,7 +221,7 @@ Leave it on the bench for a week, out of children's reach. Open it to check the 
 | Battery reading, charging, shutdown at 3.4 V | Written from the maker's documents |
 | Battery life | Estimated at 16 to 20 months, about 10 at worst |
 | Case fit, screws and wire routing | Checked in the model only, without wires |
-| Charging port and cover | Checked in the model only |
+| Open charging port | Checked in the model and the schematic only |
 | Case strength | Estimated in the model only |
 
 ## Sources

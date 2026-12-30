@@ -22,9 +22,10 @@ part "Light pad" {
   sketch flange_plan on xy(5.3 mm) { outline = rect(pad_w + 3 mm, pad_h + 3 mm, corner: 5.5 mm) - rect(pad_w - 3.2 mm, pad_h - 3.2 mm, corner: 2.4 mm) }
   flange_ring = extrude(flange_plan, 1.4 mm)
 
-  // why: clears the charging port, which reaches under this edge.
-  sketch port_gap_plan on xy(7 mm) { outline = rect(12 mm, 3.4 mm, center: [0, 20.5 mm]) }
-  port_gap = cut(port_gap_plan, depth: 1.7 mm)
+  // why: clears the metal cover on the board, which reaches under the fan pad's lower edge.
+  // Both pads have it, so they are the same part apart from the icon.
+  sketch board_gap_plan on xy(7 mm) { outline = rect(14.4 mm, 3.4 mm, center: [0, -20.5 mm]) }
+  board_gap = cut(board_gap_plan, depth: 1.7 mm)
 
   soft_edge = fillet(edges(face.end, face.sides), 1 mm)
 

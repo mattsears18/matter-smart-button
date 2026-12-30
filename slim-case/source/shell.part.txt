@@ -13,14 +13,14 @@ part "Case front" {
   param fan_y = -18 mm in -20..-17 mm "Fan pad height"
 
   // The whole outline. z = 0 is the wall, and +z points into the room.
-  sketch outer_plan on xy { outline = rect(w, 124.2 mm, center: [0, 8.1 mm], corner: 8 mm) }
+  sketch outer_plan on xy { outline = rect(w, 115.9 mm, center: [0, 3.95 mm], corner: 8 mm) }
   body = extrude(outer_plan, depth)
 
   // why: rounded all round the face, where a child can touch it.
   face_rim = fillet(edges(body.end, body.sides), 1.5 mm)
 
   // why: the bottom wall is thicker than the others, to sink the two case screws.
-  sketch cavity_plan on xy(depth - face_t) { outline = rect(w - 5 mm, 113.7 mm, center: [0, 7.65 mm], corner: 5.5 mm) }
+  sketch cavity_plan on xy(depth - face_t) { outline = rect(w - 5 mm, 107.7 mm, center: [0, 4.65 mm], corner: 5.5 mm) }
   cavity = cut(cavity_plan, depth: depth - face_t)
 
   // why: the side walls are thickened halfway up for two more case screws, so the front
@@ -49,19 +49,22 @@ part "Case front" {
 
   // Two pockets in the top wall hook over the back plate.
   sketch pocket_plan on xy(4.5 mm) {
-    outline = rect(18 mm, 2.6 mm, center: [-18.5 mm, 64.8 mm]) + rect(7.2 mm, 2.6 mm, center: [24 mm, 64.8 mm])
+    left_pocket = rect(18 mm, 2.6 mm, center: [-18.5 mm, 58.8 mm])
+    outline = left_pocket + mirror(left_pocket, across: y)
   }
   hook_pockets = cut(pocket_plan, depth: 2.5 mm)
 
-  // The charging port. A step in the top edge holds a cover, which turns on its screw.
-  sketch notch_plan on body.end { outline = rect(27.2 mm, 4.4 mm, center: [5.4 mm, 68.1 mm]) }
-  cover_step = cut(notch_plan)
-  // why: the largest housing that a USB-C plug may have is 12.35 x 6.5 mm.
-  sketch port_plan on xy(7.8 mm) { outline = rect(13.4 mm, 4 mm, center: [0, 64.1 mm]) }
-  port_opening = cut(port_plan, depth: 6.8 mm)
-  frame step_face = place(origin: [0, 65.9 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
-  cover_hole = hole(step_face, at: [14 mm, -4.2 mm], d: 3.4 mm, depth: 1.6 mm)
-  frame cover_pivot = place(origin: [14 mm, 65.9 mm, 4.2 mm], z: [0, 1, 0], x: [1, 0, 0])
+  // The charging port sits flush in the bottom edge. The slot is open toward the wall, so the
+  // front can go on over the port, and a lip on the back plate closes it.
+  sketch relief_plan on xy(4.2 mm) { outline = rect(18.8 mm, 3.2 mm, center: [0, -50.5 mm]) }
+  board_relief = cut(relief_plan, depth: 4.2 mm)
+  // Room for the back plate's foot, which holds the board against a pulled plug.
+  sketch foot_room_plan on xy(3.4 mm) { outline = rect(24.4 mm, 3.8 mm, center: [0, -50.8 mm]) }
+  foot_room = cut(foot_room_plan, depth: 3.4 mm)
+  sketch lip_room_plan on xy(2.7 mm) { outline = rect(24.4 mm, 2 mm, center: [0, -53.5 mm]) }
+  lip_room = cut(lip_room_plan, depth: 2.7 mm)
+  sketch port_plan on xy(6.35 mm) { outline = rect(9.5 mm, 6 mm, center: [0, -52 mm]) }
+  port_slot = cut(port_plan, depth: 6.35 mm)
 
   // why: a tool is needed to open the case, so the battery is not reachable by hand.
   case_screws = hole(body.side(bottom), at: [[-20 mm, 0, 4.2 mm], [20 mm, 0, 4.2 mm]], d: 3.4 mm, depth: 5.5 mm, counterbore_d: 6.4 mm, counterbore_depth: 2.5 mm)

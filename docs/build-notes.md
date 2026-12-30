@@ -51,14 +51,36 @@ The [draft firmware](../firmware) is written to do the following, but none of it
 
 ## Charging port
 
-The board's USB-C port faces the top edge of the case, behind a cover held by one screw.
+The board's USB-C port sits open and flush in the bottom edge of the case.
 
-- **Room for the plug:** in the model, a 12.35 x 6.5 mm plug housing fits, with 0.1 mm to spare at its tightest point. That's the largest housing the USB-C standard allows.
-- **The cover locks itself.** Its back sits 0.8 mm inside the opening, so it's meant to turn only after the screw is loosened by about 1.2 mm.
-- **Stops hold the board** at both ends, so a plug doesn't push or pull on tape. In simulation they passed a 60 N push and a 40 N pull, each with a safety factor above 2.
-- **Case strength:** in simulation, a 70 N pull on the front passed with a safety factor of 2.75. A hard lean on either pad came out well above the target of 2, but those runs only count as estimates.
+- **Any ordinary plug:** the plug's housing stays outside the case, so its size matters less. The largest housing the USB-C standard allows, 12.35 x 6.5 mm, fits against the edge in the model.
+- **What can be reached:** the gaps around the port are about 0.25 mm. By [Seeed's schematic](https://files.seeedstudio.com/wiki/XIAO-BLE/Seeed_Studio_XIAO_nRF52840_PDF.pdf), a diode and the charger chip keep the battery off the port when it's unplugged. Leakage could put about 0.1 V on it at most. If one of those parts failed, that would no longer hold. Check it with a meter.
+- **Stops hold the board** at both ends, so a plug doesn't push or pull on tape or solder.
+- **Both pads are the same shape** apart from their icons. A notch inside the lower edge clears the metal cover on the board. Only the fan pad needs it.
 
-These runs assume PETG. They don't cover screw threads, wall anchors, repeated use or a poor print.
+| Simulated load | Result |
+|---|---|
+| Push a plug in, 60 N | Pass, safety factor 2.8 |
+| Pull a plug out, 40 N | Pass, 2.1 |
+| Knock a plug sideways, 40 N | Pass, 5.1 |
+| Pull a plug away from the wall, 40 N | Pass, 2.4 |
+| Pull on the case front, 70 N | Pass, 2.4 |
+| Hard lean on either pad, 112 N | Estimate only, above 5 |
+
+The target is 2. A USB-C plug is normally rated to pull out at 20 N or less, so a yank harder than 40 N is the weak spot.
+
+**Room over the battery:** with the pad fully pressed, the model leaves 1.35 mm above the largest battery this case allows. A 112 N lean bends the pad about 0.34 mm. Scaled up by hand to 250 N, that would be about 0.8 mm, which leaves some room for tape and swelling. That has not been simulated successfully or tested.
+
+**The wall has to be flat.** The back plate is 2 mm thick, and 1 mm behind the battery. Two worst-case runs failed:
+
+| Simulated load on the back plate | Result |
+|---|---|
+| 112 N lean on the light pad with no wall touching the plate, only the four screws | Fail, safety factor 0.7. It could crack. |
+| 30 N bump from the wall behind the battery | Fail, 1.5 |
+
+On a flat wall the plate rests against the wall, which is meant to take the load. A thicker floor behind the battery (1.5 mm) didn't help the first case, so the guide asks for a flat wall instead.
+
+These runs assume PETG. They don't cover screw threads, wall anchors, repeated use or a poor print. The tool warns that a poor print could fall below the target on several of them.
 
 ## Main risks
 
@@ -68,5 +90,5 @@ These runs assume PETG. They don't cover screw threads, wall anchors, repeated u
 | Weak Thread signal at the wall | Measure it there, and add a powered Thread device nearby if needed |
 | Battery life falls short | Measure the average current before mounting it |
 | The board is taller than assumed, which also moves the port | Measure it before printing the final case |
-| A child gets to the battery | Closed with screws, a screwed-down cover over the charging port, and a qualified review before use |
+| A child gets to the battery | Closed with screws, no gap at the port that leads to the battery, and a qualified review before use |
 | A child gets tangled in the charging cord | Charge only with an adult there, and put the cord away afterward |
