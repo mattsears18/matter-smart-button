@@ -1,10 +1,10 @@
 # Parts list
 
-These are the exact parts ordered for this button, enough for two. The design hasn't been tested on real hardware yet.
+These are the exact parts ordered for this button, enough for two. The [README](../README.md#parts-and-prices) has the cost of a whole button, for one and for two. The design hasn't been tested on real hardware yet.
 
 ## Ordered
 
-All from DigiKey, in December 2026. Prices don't include shipping, tax or tariff, and may have changed.
+All from DigiKey. Prices are from December 30, 2026, don't include shipping, tax or tariff, and can change.
 
 | Part | Maker and part number | DigiKey part number | Per button | Ordered | Price | Notes |
 |---|---|---|---|---|---|---|
@@ -15,11 +15,14 @@ All from DigiKey, in December 2026. Prices don't include shipping, tax or tariff
 
 ## Also needed, not in that order
 
-| Part | Per button | Notes |
-|---|---|---|
-| **M3 x 10 mm button head screws, for the finished button** | 4 | ISO 7380, heads up to 5.7 mm wide. Try a hardware store. |
-| #8 countersunk screws with anchors | 4 | For the wall. Heads up to 8.8 mm wide. |
-| Insulated wire, about 30 AWG | Short lengths | Space in the case is tight, so thicker wire may not fit. |
+| Part | Per button | Price | Notes |
+|---|---|---|---|
+| **M3 x 10 mm button head screws, for the finished button** | 4 | [$11.99 per 100 at Lowe's](https://www.lowes.com/search?searchTerm=M3+button+head+socket+cap+screw+10mm) | ISO 7380, heads up to 5.7 mm wide. |
+| #8 countersunk screws with anchors | 4 | $2.98 per set of 4 | For the wall. Heads up to 8.8 mm wide. |
+| PETG filament | About 56 g | $1.40, assuming $25 per kg | PLA is fine for checking the fit. |
+| Insulated wire, about 30 AWG | Short lengths | Not priced | Space in the case is tight, so thicker wire may not fit. |
+
+The two screw prices came from saved store pages, not live ones.
 
 **Why the M3 x 8 mm screws are only for the bench:** the heads stick out about 0.3 mm, about 30% less thread holds the case shut, and any Phillips screwdriver opens them. Fit the M3 x 10 mm button heads before the button goes on a wall.
 
@@ -30,6 +33,6 @@ All from DigiKey, in December 2026. Prices don't include shipping, tax or tariff
 - Heat-shrink or Kapton tape, and thin double-sided tape
 - Calipers, a 2 mm hex key, a Phillips screwdriver and safety glasses
 - USB-C cable that carries data
-- PETG filament. PLA is fine for checking the fit.
+- 3D printer
 
 The first design used different parts. They're listed with the [earlier 40 mm case](../earlier-40mm-case).

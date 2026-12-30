@@ -34,33 +34,43 @@ Each pad is a Matter *Generic Switch* that reports single presses only. The [bui
 | | Status |
 |---|---|
 | Slim case | Designed. First fit-test print is being prepared. |
-| Electronics | [Parts ordered](#parts), not yet tested. |
+| Electronics | [Parts ordered](#parts-and-prices), not yet tested. |
 | Firmware | [Draft](firmware) that compiles and passes logic tests on a computer. It has never run on a real board. |
 | Apple Home pairing | Not tested. This is the biggest open question. |
 | Battery life | Estimated at 16 to 20 months per charge, or about 10 in the worst case. Needs a bench test. |
 
 The case also assumes the circuit board is 4.5 mm tall, because the maker doesn't publish a height. Measure yours before you rely on the fit.
 
-## Parts
+## Parts and prices
 
-These are the exact parts ordered, from DigiKey in December 2026. They're enough for two buttons, with plenty of spare screws.
+This is everything a finished button needs. The four DigiKey items are the exact parts ordered, enough for two buttons.
 
-| Part | Per button | Ordered | DigiKey part number |
-|---|---|---|---|
-| Seeed Studio XIAO nRF52840 board, 102010448 | 1 | 2 | [1597-102010448-ND](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/102010448/16652893) |
-| Adafruit 1578 lithium battery, 3.7 V 500 mAh | 1 | 2 | [1528-1841-ND](https://www.digikey.com/en/products/detail/adafruit-industries-llc/1578/5054539) |
-| B3F-4000 tactile switch, Aratas (formerly Omron Components) | 4 | 8 | [SW411-ND](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/B3F-4000/63961) |
-| M3 x 0.5, 8 mm pan head Phillips screw, BFirst Industrial MPMS 003 0008 PH. **Bench testing only.** | 4 | 100 | [H743-ND](https://www.digikey.com/product-detail/en/b-f-fastener-supply/MPMS-003-0008-PH/H743-ND/274954) |
+| Part | Part number | Per button | Unit price | One button | Two buttons |
+|---|---|---|---|---|---|
+| Seeed Studio XIAO nRF52840 board | 102010448, DigiKey [1597-102010448-ND](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/102010448/16652893) | 1 | $10.38 | $10.38 | $20.76 |
+| Lithium battery, 3.7 V 500 mAh | Adafruit 1578, DigiKey [1528-1841-ND](https://www.digikey.com/en/products/detail/adafruit-industries-llc/1578/5054539) | 1 | $7.95 | $7.95 | $15.90 |
+| Tactile switch, Aratas (formerly Omron Components) | B3F-4000, DigiKey [SW411-ND](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/B3F-4000/63961) | 4 | $0.58 | $2.32 | $4.64 |
+| M3 x 8 mm pan head Phillips screws, **bench testing only** | BFirst Industrial MPMS 003 0008 PH, DigiKey [H743-ND](https://www.digikey.com/product-detail/en/b-f-fastener-supply/MPMS-003-0008-PH/H743-ND/274954) | 4 | $5.17 per 100 | $5.17 | $5.17 |
+| **M3 x 10 mm button head screws, for the finished button** | ISO 7380, heads up to 5.7 mm wide, [100-pack at Lowe's](https://www.lowes.com/search?searchTerm=M3+button+head+socket+cap+screw+10mm) | 4 | $11.99 per 100 | $11.99 | $11.99 |
+| #8 countersunk wall screws with anchors | Any brand, heads up to 8.8 mm wide | 4 | $2.98 per set of 4 | $2.98 | $5.96 |
+| PETG filament | Any brand | About 56 g | $25 per kg, assumed | $1.40 | $2.80 |
+| Insulated wire, about 30 AWG | Any brand | Short lengths | Not priced | | |
+| **Total** | | | | **$42.19** | **$67.22** |
 
-You also need these, which weren't part of that order:
+Prices are from December 30, 2026, and can change. The M3 x 10 mm screw and wall screw prices came from saved store pages, not live ones. The filament price is an assumption, so use your own.
 
-| Part | Per button |
-|---|---|
-| **M3 x 10 mm button head screws, for the finished button**, heads up to 5.7 mm wide | 4 |
-| #8 countersunk wall screws with anchors, heads up to 8.8 mm wide | 4 |
-| Insulated wire, about 30 AWG | Short lengths |
+**The totals leave out** shipping, tax, tariff, wire and tools. Both kinds of case screw come in packs of 100, so one pack of each covers both buttons. The four DigiKey items alone come to $25.82 for one button or $46.47 for two.
 
-**The 8 mm screws are for bench testing only.** The finished button needs the M3 x 10 mm button heads. The [parts list](docs/parts-list.md) explains why, and has prices and tools.
+**The 8 mm screws are for bench testing only.** The finished button needs the M3 x 10 mm button heads. The [parts list](docs/parts-list.md) explains why.
+
+**Tools and supplies**
+
+- Fine-tip soldering iron, thin solder, flux, tweezers and flush cutters
+- Multimeter with a continuity beep and a mA range
+- Heat-shrink or Kapton tape, and thin double-sided tape
+- Calipers, a 2 mm hex key, a Phillips screwdriver and safety glasses
+- USB-C cable that carries data
+- 3D printer
 
 ## Print it
 
