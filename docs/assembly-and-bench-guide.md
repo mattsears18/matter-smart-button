@@ -24,7 +24,7 @@ Build one button all the way through before you start another. Do the steps in o
 - 1 Adafruit 1578 lithium battery, 3.7 V 500 mAh
 - 4 B3F-4000 tactile switches, Aratas (formerly Omron Components)
 - 4 M3x8 pan head Phillips screws (BFirst Industrial MPMS 003 0008 PH)
-- 4 #8 countersunk wall screws with anchors for step 9, or 8 if the wall isn't flat
+- 8 #8 countersunk wall screws with anchors for step 9, or 4 if the wall is very flat
 
 The screws go into printed threads, about 5 mm deep. Nobody has tested how well those threads hold, so stop turning as soon as a screw is snug. Don't use ordinary threadlocker, because it can crack some plastics.
 
@@ -176,11 +176,22 @@ Unplug USB. Don't mount it on the wall yet. Before you put any electronics in, d
 
 Leave it on the bench for a week, out of children's reach. Open it to check the battery is flat and `S` shows little change. If you're building another, start it now. Each one gets its own pairing code.
 
+**Push test for the finished PETG print**
+
+A poor print can be much weaker than the estimate, so test yours. **Never do this with the real battery inside.**
+
+1. Print a block the size of the battery, 30 x 36 x 5.05 mm. Put it in the battery's place with a thin layer of soft clay on top.
+2. Screw the back plate to a piece of scrap drywall with the same number of screws and anchors you'll use on the wall, then fit the front.
+3. Press each pad with 25 lb (11 kg) for 10 seconds, through a flat disc about 1 1/8 inches (29 mm) wide.
+
+**Pass:** the clay isn't marked, and nothing has cracked, including the back plate. **Stop:** if either happens, don't use that print.
+
 **Before it goes in the nursery**
 
 - [ ] All four M3x8 screws snug, with their heads below the surface
 - [ ] USB-C plugs in and out with the case closed, and the board doesn't shift
 - [ ] Case printed in PETG, the material used in the strength estimate
+- [ ] Push test passed on the PETG print, with no real battery inside
 - [ ] Average current confirmed at 30 µA or less, or you accept charging it more often
 - [ ] Low battery warning, shutdown and restart on USB all seen working
 - [ ] A week on the bench with no faults, and a firm pull doesn't open it
@@ -192,9 +203,9 @@ Leave it on the bench for a week, out of children's reach. Open it to check the 
 Do parts 1 to 5 with the bare back plate, before any electronics go in.
 
 1. Choose a spot at least 1 m (3 ft) from a crib or bed. Check the wall for cables and pipes, and keep away from the areas above, below and beside switches and outlets.
-2. Hold a straight ruler across the spot in several directions. Nothing may stick out behind the plate, such as a screw head, a nail, an anchor or rough plaster. The plate is only 1 mm thick behind the battery. Sand down any bumps, or choose another spot.
-3. Try to slide two sheets of paper together under the ruler. If they fit anywhere, the wall isn't flat enough for four screws, so use all eight. If you're not sure, use all eight.
-4. Hold the bare back plate level with the USB-C end down. Mark the four corner holes, or all eight.
+2. Hold the bare back plate level with the USB-C end down, and draw around it. Nothing may stick out behind the plate, such as a screw head, a nail, an anchor or rough plaster. The plate is only 1 mm thick behind the battery. Sand down any bumps, or choose another spot.
+3. Use all eight screws unless the wall is very flat. Lay a straight ruler across the marked outline in several directions. If one sheet of paper slides under it anywhere, or you're not sure, use all eight.
+4. Hold the plate on its outline again. Mark all eight holes, or only the four corner ones if the wall passed.
 5. Drill the holes and fit the anchors flush with the wall, unless a screw goes into a stud. Test every screw by hand. Their heads must sit flush, and the plate must lie flat without rocking or bending.
 6. Once the button has passed everything above, take the front off. Cover the battery with stiff card, then drive the wall screws by hand. Keep every wire out from under the screw heads. Never use a power driver near the battery.
 7. Remove the card. Hook the top edge of the front over the back plate, then fit the four case screws until they're snug.

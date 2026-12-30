@@ -71,7 +71,7 @@ The target is 2. A USB-C plug is normally rated to pull out at 20 N or less, so 
 
 **Room over the battery:** with the pad fully pressed, the model leaves 1.35 mm above the largest battery this case allows. A 112 N lean bends the pad about 0.34 mm. Scaled up by hand to 250 N, that would be about 0.8 mm, which leaves some room for tape and swelling. That has not been simulated successfully or tested.
 
-**An uneven wall needs more screws.** The back plate is 2 mm thick, and 1 mm behind the battery. It has eight wall screw holes: four at the corners for a flat wall, and four inner ones for a wall that isn't flat. These runs have no wall touching the plate, only the screws:
+**An uneven wall needs more screws.** The back plate is 2 mm thick, and 1 mm behind the battery. It has eight wall screw holes: four at the corners, which are enough on a very flat wall, and four inner ones for any other wall. These runs have no wall touching the plate, only the screws:
 
 | Simulated load on the back plate | Result |
 |---|---|
@@ -80,9 +80,9 @@ The target is 2. A USB-C plug is normally rated to pull out at 20 N or less, so 
 | 112 N lean on the fan pad, all eight | Pass, 2.6 |
 | 30 N bump from the wall behind the battery, all eight | Fail, 1.9 at most |
 
-On a flat wall the plate rests against the wall, which is meant to take the load. By a rough estimate, four screws keep their margin if the wall is flat to about 0.2 mm, or two sheets of paper. Six screws weren't enough for the fan pad (1.2). Extra screws don't help with a bump, so nothing may stick out of the wall behind the battery.
+On a flat wall the plate rests against the wall, which is meant to take the load. By a rough estimate, not a simulation, four screws just meet the target of 2 if the wall is flat to about 0.1 mm, or one sheet of paper. At 0.2 mm they fall to about 1.6 to 1.8. Six screws weren't enough for the fan pad (1.2). Extra screws don't help with a bump, so nothing may stick out of the wall behind the battery.
 
-These runs assume PETG. They don't cover screw threads, wall anchors, repeated use or a poor print. The tool warns that a poor print could fall below the target on several of them.
+These runs assume PETG. They don't cover screw threads, wall anchors, repeated use or a poor print. The tool warns that a poor print could fall below the target on several of them. With no wall contact, a poor print could fall to about 1 on the fan pad even with all eight screws, so push-test the finished PETG print as described in [the guide](assembly-and-bench-guide.md#step-8-put-the-case-together-on-the-bench).
 
 ## Main risks
 
