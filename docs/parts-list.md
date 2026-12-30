@@ -1,22 +1,31 @@
 # Parts list
 
-Prices are from December 2026, before tax and any tariff. Some came from October copies of the store pages, so check before you order.
-
-**Buy the board and battery first.** Test pairing with Apple Home and the battery life before you buy the rest.
+These are the parts for one button. Prices are DigiKey's from December 2026, before shipping, tax and any tariff, so check before you order. The design hasn't been tested on real hardware.
 
 ## Slim version
 
-| Part | Source | Price | Notes |
-|---|---|---|---|
-| Seeed XIAO nRF52840 | [DigiKey](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/102010448/16652893) | $10.38 | Runs the button. Has a Thread radio and a battery charger. |
-| Adafruit 1578 battery, 500 mAh | [DigiKey](https://www.digikey.com/en/products/detail/adafruit-industries-llc/1578/5054539) | $7.95 | Ships by ground only. |
-| 4 × Omron B3F-4000 switches | [DigiKey](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/B3F-4000/63961) | $2.32 | Trim the legs to 1.4 mm. |
-| 4 × M3 x 10 mm button head screws | Hardware store | See below | Heads up to 5.7 mm wide. |
-| 4 × #8 countersunk screws with anchors | Hardware store | See below | Heads up to 8.8 mm wide. |
+| Qty | Part | DigiKey part number | Price | Notes |
+|---|---|---|---|---|
+| 1 | Seeed XIAO nRF52840 | [1597-102010448-ND](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/102010448/16652893) | $10.38 | The plain version, without soldered headers. The Sense and Plus versions haven't been checked with this design. |
+| 1 | Adafruit 1578 battery, protected, 500 mAh | [1528-1841-ND](https://www.digikey.com/en/products/detail/adafruit-industries-llc/1578/5054539) | $7.95 | Ships by ground only. |
+| 4 | Omron B3F-4000 switches | [SW411-ND](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/B3F-4000/63961) | $2.32 for 4 | Trim the legs to 1.4 mm. |
+| 4 | **M3 x 10 mm button head screws, for the finished button** | None found in a small quantity | | Heads up to 5.7 mm wide. Try a hardware store. |
+| 4 | M3 x 8 mm pan head Phillips screws, **for bench testing only** | [H743-ND](https://www.digikey.com/product-detail/en/b-f-fastener-supply/MPMS-003-0008-PH/H743-ND/274954) | $5.17 for 100 | Optional. See below. |
+| 4 | #8 countersunk screws with anchors | | | Heads up to 8.8 mm wide. |
+| | Insulated wire, about 30 gauge | | | Space in the case is tight, so thicker wire may not fit. |
 
-The two kinds of screws together are estimated at about $6. Ground shipping for the electronics was $8.49, for a total of about $35.
+**Why the M3 x 8 mm screws are only for the bench:** the heads stick out about 0.3 mm, about 30% less thread holds the case shut, and any Phillips screwdriver opens them. Fit the M3 x 10 mm button heads before the button goes on a wall.
 
 Other sellers list the same battery type slightly larger, at 30 x 35.5 x 5.05 mm. The back plate has room for that size too.
+
+## Tools and supplies
+
+- Fine-tip soldering iron, thin solder, flux, tweezers and flush cutters
+- Multimeter with a continuity beep and a mA range
+- Heat-shrink or Kapton tape, and thin double-sided tape
+- Calipers, a 2 mm hex key, a Phillips screwdriver and safety glasses
+- USB-C cable that carries data
+- PETG filament. PLA is fine for checking the fit.
 
 ## Earlier 40 mm version
 
