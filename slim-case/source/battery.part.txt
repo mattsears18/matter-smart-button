@@ -1,0 +1,12 @@
+partdown 3
+part "Rechargeable battery" {
+  color "#b9bec4"
+  mass 10.5 g
+  bought
+  designation "Adafruit 1578, protected 3.7 V 500 mAh lithium polymer, 29 x 36 x 4.75 mm"
+
+  // Adafruit lists 29 x 36 x 4.75 mm. Other sellers list the same 503035 type at 30 x 35.5 x 5.05 mm, so this is the largest of each.
+  sketch cell_plan on xy { outline = rect(30 mm, 36 mm, corner: 1.5 mm) }
+  cell = extrude(cell_plan, 5.05 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

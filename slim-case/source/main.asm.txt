@@ -1,0 +1,48 @@
+partdown 3
+assembly "Slim nursery button" {
+  use shell = part("shell.part")
+  use backplate = part("backplate.part")
+  use light_pad = part("cap_light.part")
+  use fan_pad = part("cap_fan.part")
+  use switches = part("switch.part", copies: 4)
+  use board = part("board.part")
+  use battery = part("battery.part")
+  use screws = part("screw.part", copies: 4)
+
+  // The back of the case lies on the wall, and the pads face the room.
+  frame wall = place(origin: [0, 0, 54 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint on_wall = fixed(wall, backplate.base, same_way: true)
+  joint front_on = fixed(backplate.base, shell.base, same_way: true)
+
+  frame light_spot = place(origin: [0, 0, 90 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame fan_spot = place(origin: [0, 0, 36 mm], z: [0, -1, 0], x: [1, 0, 0])
+  // Each pad moves 0.5 mm toward the wall before it lands on its stop.
+  joint light_press = prismatic(light_spot, light_pad.mount, limit: -0.5..0 mm, at: 0 mm, same_way: true)
+  joint fan_press = prismatic(fan_spot, fan_pad.mount, limit: -0.5..0 mm, at: 0 mm, same_way: true)
+
+  frame switch_spot_0 = place(origin: [-22 mm, -3.55 mm, 90 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint switch_in_0 = fixed(switch_spot_0, switches[0].seat, same_way: true)
+  frame switch_spot_1 = place(origin: [22 mm, -3.55 mm, 90 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint switch_in_1 = fixed(switch_spot_1, switches[1].seat, same_way: true)
+  frame switch_spot_2 = place(origin: [-22 mm, -3.55 mm, 36 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint switch_in_2 = fixed(switch_spot_2, switches[2].seat, same_way: true)
+  frame switch_spot_3 = place(origin: [22 mm, -3.55 mm, 36 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint switch_in_3 = fixed(switch_spot_3, switches[3].seat, same_way: true)
+
+  // why: 0.4 mm of tape lies under the board.
+  frame board_spot = place(origin: [0, -2.4 mm, 97.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint board_in = fixed(board_spot, board.seat, same_way: true)
+  frame battery_spot = place(origin: [0, -1.5 mm, 36 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint battery_in = fixed(battery_spot, battery.seat, same_way: true)
+  joint screws_in = fixed(shell.screw_seats[0], screws[0].seat, same_way: true)
+  joint screws_in_1 = fixed(shell.screw_seats[1], screws[1].seat, same_way: true)
+  joint screws_in_2 = fixed(shell.left_seat, screws[2].seat, same_way: true)
+  joint screws_in_3 = fixed(shell.right_seat, screws[3].seat, same_way: true)
+
+  fit case_threads = threaded(screws, backplate)
+
+  check no_collisions(sweep: [])
+  check clearance(fan_pad, battery) >= 0.8 mm
+  check clearance(battery, backplate) >= 0 mm
+  check clearance(light_pad, board) >= 0.4 mm
+}

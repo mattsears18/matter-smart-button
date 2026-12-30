@@ -1,0 +1,20 @@
+partdown 3
+part "Click switch" {
+  material "PA66" (density: 1300 kg/m3)
+  color "#3f4247"
+  bought
+  designation "Omron B3F-4000, 12 x 12 x 4.3 mm, about 1.3 N, legs trimmed to 1.4 mm"
+
+  // The maker's 12 x 12 x 4.3 mm outline. rough: the leg shape and body height are simplified.
+  sketch body_plan on xy { outline = rect(12 mm, 12 mm, corner: 0.6 mm) }
+  body = extrude(body_plan, 3.4 mm)
+  sketch plunger_plan on body.top { outline = circle(d: 7 mm) }
+  plunger = extrude(plunger_plan, 0.9 mm)
+  sketch leg_plan on xy {
+    leg = rect(1 mm, 0.4 mm, center: [2.5 mm, 6 mm])
+    outline = leg + mirror(leg, across: y) + mirror(leg, across: x) + turn(leg, 180 deg)
+  }
+  legs = extrude(leg_plan, 1.4 mm, down: true)
+  color legs "#c9c9c4"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

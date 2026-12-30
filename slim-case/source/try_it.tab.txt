@@ -1,0 +1,22 @@
+{"title": "Try it", "about": "A toddler presses the big flat pads", "show": "world",
+ "format": "4.163", "physics": 8, "result": "simulated",
+ "place": {"like": "bedroom", "wall": 0},
+ "design": {"fixed": true, "at": [0, 0, "620 mm"]},
+ "joints": {"light_press": {"spring": "10 N/mm", "damping": "0.05 Ns/mm", "rest": "0 mm"}, "fan_press": {"spring": "10 N/mm", "damping": "0.05 Ns/mm", "rest": "0 mm"}},
+ "props": {
+  "teddy": {"model": "teddy", "at": ["260 mm", "-200 mm", 0], "mass": "180 g"},
+  "blocks": {"model": "toy_block", "at": ["-250 mm", "-300 mm", 0], "mass": "25 g", "copies": [{"at": ["-180 mm", "-260 mm", 0]}, {"at": ["-300 mm", "-220 mm", 0]}]}
+ },
+ "electronics": {
+  "sensors": {"fan_touch": {"touch": "fan_pad"}, "light_touch": {"touch": "light_pad"}},
+  "loop": {"pip": "max(fan_touch, light_touch)"},
+  "outputs": [{"change": "fan_pad", "when": "fan_touch", "glow": 0.25, "color": "#4f9d98"}, {"change": "light_pad", "when": "light_touch", "glow": 0.25, "color": "#f0b84a"}]
+ },
+ "camera": {"from": ["28 deg", "8 deg"], "at": ["design", 0, "-10 mm", "58 mm"], "span": "300 mm"},
+ "scenes": [
+  {"title": "Press the fan", "duration": "5 s", "expect": ["teddy on floor"], "inputs": ["-20 mm <= shell.fan_y <= -17 mm"],
+   "steps": [{"t": "0.6 s", "for": "1.6 s", "hand": true, "push": ["fan_pad", 0, 0, "10.3 mm"], "force": [0, "8 N", 0], "ramp": "0.3 s", "button": "Press the fan"}]},
+  {"title": "Seen from the side", "duration": "5 s", "expect": ["teddy on floor"], "inputs": ["35 mm <= shell.light_y <= 38 mm"],
+   "camera": {"from": ["78 deg", "6 deg"], "at": ["design", 0, "-5 mm", "58 mm"], "span": "220 mm"},
+   "steps": [{"t": "0.8 s", "for": "1.6 s", "hand": true, "push": ["light_pad", 0, 0, "10.3 mm"], "force": [0, "8 N", 0], "ramp": "0.3 s", "button": "Press the light"}]}
+ ]}

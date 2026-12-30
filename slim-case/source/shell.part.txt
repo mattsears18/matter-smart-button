@@ -1,0 +1,70 @@
+partdown 3
+part "Case front" {
+  material "PETG"
+  color "#f4ede2"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by injection_mold, material "ABS"
+
+  param w = 69 mm in 68..80 mm "Case width"
+  param depth = 8.8 mm in 8.6..12 mm "Wall to face"
+  param face_t = 2 mm in 1.6..3 mm "Face thickness"
+  param light_y = 36 mm in 35.5..38 mm "Light pad height"
+  param fan_y = -18 mm in -20..-17 mm "Fan pad height"
+
+  // The whole outline. z = 0 is the wall, and +z points into the room.
+  sketch outer_plan on xy { outline = rect(w, 115.9 mm, center: [0, 3.95 mm], corner: 8 mm) }
+  body = extrude(outer_plan, depth)
+
+  // why: rounded all round the face, where a child can touch it.
+  face_rim = fillet(edges(body.end, body.sides), 1.5 mm)
+
+  // why: the bottom wall is thicker than the others, to sink the two case screws.
+  sketch cavity_plan on xy(depth - face_t) { outline = rect(w - 5 mm, 107.7 mm, center: [0, 4.65 mm], corner: 5.5 mm) }
+  cavity = cut(cavity_plan, depth: depth - face_t)
+
+  // why: the side walls are thickened halfway up for two more case screws, so the front
+  // is held at four corners and in the middle and is not meant to be pulled off.
+  sketch boss_plan on xy {
+    left_boss = rect(3 mm, 8.6 mm, center: [-31.2 mm, 9 mm])
+    outline = left_boss + mirror(left_boss, across: y)
+  }
+  side_bosses = extrude(boss_plan, depth - face_t + 0.5 mm)
+
+  // why: a pull on the front cracked first in this corner, so it is rounded out.
+  boss_roots = fillet(edges(near: [-29.7 mm, 9 mm, 6.8 mm]), 1.8 mm)
+  boss_roots_right = fillet(edges(near: [29.7 mm, 9 mm, 6.8 mm]), 1.8 mm)
+
+  // why: a deeper bar between the pads stops the front from flexing.
+  sketch bar_plan on xy(5.2 mm) { outline = rect(39 mm, 8 mm, center: [0, 9 mm], corner: 1 mm) }
+  bar_rib = extrude(bar_plan, 2 mm)
+
+  // why: 0.4 mm of gap round each pad, too narrow for a fingertip.
+  sketch openings_plan on body.end {
+    light_opening = rect(60.8 mm, 41.8 mm, center: [0, light_y], corner: 4.4 mm)
+    fan_opening = rect(60.8 mm, 41.8 mm, center: [0, fan_y], corner: 4.4 mm)
+    outline = light_opening + fan_opening
+  }
+  openings = cut(openings_plan)
+
+  // Two pockets in the top wall hook over the back plate.
+  sketch pocket_plan on xy(4.5 mm) {
+    left_pocket = rect(18 mm, 2.6 mm, center: [-18.5 mm, 58.8 mm])
+    outline = left_pocket + mirror(left_pocket, across: y)
+  }
+  hook_pockets = cut(pocket_plan, depth: 2.5 mm)
+
+  // why: a tool is needed to open the case, so the battery is not reachable by hand.
+  case_screws = hole(body.side(bottom), at: [[-20 mm, 0, 4.1 mm], [20 mm, 0, 4.1 mm]], d: 3.4 mm, depth: 5.5 mm, counterbore_d: 6.2 mm, counterbore_depth: 2 mm)
+
+  left_screw = hole(body.side(left), at: [0, 9 mm, 4.1 mm], d: 3.4 mm, depth: 5.5 mm, counterbore_d: 6.2 mm, counterbore_depth: 2 mm)
+  right_screw = hole(body.side(right), at: [0, 9 mm, 4.1 mm], d: 3.4 mm, depth: 5.5 mm, counterbore_d: 6.2 mm, counterbore_depth: 2 mm)
+
+  frame left_seat = axis(left_screw, at: body.side(left))
+  frame right_seat = axis(right_screw, at: body.side(right))
+  frame screw_seats = axis(case_screws, at: body.side(bottom))
+  frame print_bed = place(body.end, at: [0, 50 mm])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  check min_wall >= 1 mm
+}

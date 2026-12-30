@@ -1,0 +1,85 @@
+partdown 3
+part "Back plate" {
+  material "PETG"
+  color "#e4dbcd"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  or made by injection_mold, material "ABS"
+
+  param plate_t = 2 mm in 2..3 mm "Plate thickness"
+  param stop_top = 4.8 mm in 4.6..5 mm "Pad stop height"
+  param light_y = 36 mm in 35.5..38 mm "Light pad height"
+  param fan_y = -18 mm in -20..-17 mm "Fan pad height"
+
+  // Lies flat on the wall inside the case front.
+  sketch plate_plan on xy { outline = rect(63.4 mm, 107.1 mm, center: [0, 4.65 mm], corner: 5.2 mm) - rect(3 mm, 9.2 mm, center: [-30.9 mm, 9 mm]) - rect(3 mm, 9.2 mm, center: [30.9 mm, 9 mm]) }
+  plate = extrude(plate_plan, plate_t)
+
+  // why: a pad that is slapped or leaned on lands on this rim, which passes the load to
+  // the wall and is meant to keep it off the switches and the battery.
+  sketch rim_plan on xy {
+    light_rim = rect(62.4 mm, 43.4 mm, center: [0, light_y], corner: 5.2 mm) - rect(57.4 mm, 38.4 mm, center: [0, light_y], corner: 2.7 mm) - rect(36 mm, 6 mm, center: [0, light_y - 20.5 mm])
+    fan_rim = rect(62.4 mm, 43.4 mm, center: [0, fan_y], corner: 5.2 mm) - rect(57.4 mm, 38.4 mm, center: [0, fan_y], corner: 2.7 mm) - rect(36 mm, 6 mm, center: [0, fan_y + 20.5 mm])
+    outline = light_rim + fan_rim
+  }
+  stop_rims = extrude(rim_plan, stop_top)
+
+  // Each switch sits on its own block, narrower than the switch, so its trimmed legs hang clear on two sides for solder.
+  let switch_spots = [[-22 mm, light_y], [22 mm, light_y], [-22 mm, fan_y], [22 mm, fan_y]]
+  sketch block_plan on xy { outline = repeat(rect(12.3 mm, 10.6 mm), at: switch_spots) }
+  switch_blocks = extrude(block_plan, 3.55 mm)
+
+  // Short rails stop the switches from sliding outward or toward the board.
+  sketch rail_plan on xy {
+    outer_rails = repeat(rect(1 mm, 10 mm), at: [[-28.65 mm, light_y], [28.65 mm, light_y], [-28.65 mm, fan_y], [28.65 mm, fan_y]])
+    inner_rails = repeat(rect(1 mm, 10 mm), at: [[-15.35 mm, light_y], [15.35 mm, light_y]])
+    // why: thin, so the widest version of this battery still fits between them.
+    battery_rails = repeat(rect(0.6 mm, 10 mm), at: [[-15.6 mm, fan_y], [15.6 mm, fan_y]])
+    outline = outer_rails + inner_rails + battery_rails
+  }
+  switch_rails = extrude(rail_plan, 4.4 mm)
+
+  // why: walls on both sides of the battery and the board meet the pad 0.5 mm down, just
+  // as the outer rim does. They are meant to carry a hard lean past the battery.
+  sketch cage_plan on xy {
+    battery_walls = repeat(rect(1.6 mm, 10.2 mm), at: [[-16.2 mm, fan_y + 11.9 mm], [16.2 mm, fan_y + 11.9 mm], [-16.2 mm, fan_y - 11.9 mm], [16.2 mm, fan_y - 11.9 mm]])
+    board_walls = rect(1.2 mm, 17 mm, center: [-9.8 mm, light_y + 7.5 mm]) + rect(1.2 mm, 17 mm, center: [9.8 mm, light_y + 7.5 mm])
+    outline = battery_walls + board_walls
+  }
+  cage_walls = extrude(cage_plan, 7.4 mm)
+
+  // why: four wall screws, all covered once the front is on.
+  sketch wall_pad_plan on xy { outline = repeat(circle(d: 11 mm), at: [[-22.9 mm, light_y + 14.5 mm], [22.9 mm, light_y + 14.5 mm], [-22.9 mm, fan_y - 14.5 mm], [22.9 mm, fan_y - 14.5 mm]]) }
+  wall_pads = extrude(wall_pad_plan, 3.6 mm)
+  wall_screws = hole(wall_pads.end, at: [[-22.9 mm, light_y + 14.5 mm], [22.9 mm, light_y + 14.5 mm], [-22.9 mm, fan_y - 14.5 mm], [22.9 mm, fan_y - 14.5 mm]], d: 4.5 mm, countersink_d: 8.8 mm)
+
+  // Posts take the two case screws.
+  sketch post_plan on xy { outline = rect(12 mm, 7.9 mm, center: [-20 mm, -44.95 mm], corner: 1 mm) + rect(12 mm, 7.9 mm, center: [20 mm, -44.95 mm], corner: 1 mm) }
+  posts = extrude(post_plan, 6.6 mm)
+  frame post_face = place(origin: [0, -48.9 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  taps = hole(post_face, at: [[-20 mm, 4.1 mm], [20 mm, 4.1 mm]], thread: "M3", depth: 7.4 mm)
+
+  // Two more posts, halfway up the sides.
+  sketch side_post_plan on xy { outline = rect(9 mm, 8.4 mm, center: [-24.9 mm, 9 mm]) + rect(9 mm, 8.4 mm, center: [24.9 mm, 9 mm]) }
+  side_posts = extrude(side_post_plan, 6.6 mm)
+  // why: clears the rounded corner inside the case front.
+  post_lead = chamfer(edges(near: [-29.4 mm, 9 mm, 6.6 mm]) + edges(near: [29.4 mm, 9 mm, 6.6 mm]), 1.8 mm)
+  left_tap = hole(side_posts.left, at: [0, 9 mm, 4.1 mm], thread: "M3", depth: 7.4 mm)
+  right_tap = hole(side_posts.right, at: [0, 9 mm, 4.1 mm], thread: "M3", depth: 7.4 mm)
+
+  // Tongues hook under the top edge of the case front.
+  sketch tongue_plan on xy(2.2 mm) { outline = rect(17 mm, 4 mm, center: [-18.5 mm, 57.7 mm]) + rect(17 mm, 4 mm, center: [18.5 mm, 57.7 mm]) }
+  tongues = extrude(tongue_plan, 2 mm)
+
+  // Room for a USB-C plug, used only with the front off.
+  sketch plug_plan on plate.top { outline = rect(14 mm, 22 mm, center: [0, 20 mm], corner: 2 mm) }
+  plug_recess = cut(plug_plan, depth: 0.8 mm)
+
+  // why: sinks the battery into the plate, which leaves room for it to swell with age.
+  sketch battery_plan on plate.top { outline = rect(30.6 mm, 37.4 mm, center: [0, fan_y], corner: 2 mm) }
+  battery_pocket = cut(battery_plan, depth: 0.5 mm)
+
+  frame print_bed = place(plate.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+}
