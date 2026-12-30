@@ -1,6 +1,6 @@
 # Build notes
 
-These are the engineering notes behind the button. They began with the earlier ESP32-H2 design, and none of it has been tested on hardware yet.
+These are the engineering notes behind the button. They began with the earlier ESP32-H2 design, and none of it has been tested on hardware yet. To build one, follow the [assembly and bench guide](assembly-and-bench-guide.md).
 
 ## What you need at home
 
@@ -13,7 +13,7 @@ The button sleeps to save power, so it can't relay for other Thread devices, and
 
 Apple's documentation lists Generic Switch as supported for momentary buttons, but it warns that the page may be out of date, and other reports conflict. Before you build anything:
 
-1. Load a generic switch example onto a development board.
+1. Load the [draft firmware](../firmware/untested-draft) onto the XIAO nRF52840 board.
 2. Pair it with Apple Home. Expect a warning that the accessory isn't certified.
 3. Check that a Single Press trigger appears in Automations and that it really runs.
 
@@ -37,20 +37,16 @@ One press then sends `InitialPress` and `ShortRelease`.
 
 ## Apple Home automation
 
-The Home app's editor sets a device on or off, but doesn't offer a plain toggle. To get one:
-
-1. Create an automation with the button's Single Press as the trigger, and the light or fan as the action.
-2. Choose **Convert to Shortcut**.
-3. Replace the action with **Toggle** for that device.
+The Home app's editor sets a device on or off, but doesn't offer a plain toggle. The way around it is to convert the automation to a shortcut that checks whether the light or fan is on, then does the opposite. [Step 3 of the assembly and bench guide](assembly-and-bench-guide.md#step-3-wire-and-test-the-switches) has the taps.
 
 ## Power
 
 The board should sleep until a pad wakes it, with radio polling kept as slow as possible. On paper, the slim version should last 16 to 20 months per charge, or about 10 in the worst case. To last a year, its average current has to stay under about 30 µA. Only a bench measurement can confirm that.
 
-The firmware also needs to:
+The [draft firmware](../firmware) is written to do the following, but none of it has been tested on a board:
 
-- read the battery level correctly and report when it's low
-- shut down before the battery is empty
+- read the battery level and report when it's low, at 20% and again at 10%
+- shut down at 3.4 V, before the battery is empty
 - charge at 100 mA, which takes about six hours
 
 ## Main risks
