@@ -7,7 +7,8 @@ assembly "Slim nursery button" {
   use switches = part("switch.part", copies: 4)
   use board = part("board.part")
   use battery = part("battery.part")
-  use screws = part("screw.part", copies: 4)
+  use screws = part("screw.part", copies: 5)
+  use cover = part("cover.part")
 
   // The back of the case lies on the wall, and the pads face the room.
   frame wall = place(origin: [0, 0, 54 mm], z: [0, -1, 0], x: [1, 0, 0])
@@ -30,7 +31,7 @@ assembly "Slim nursery button" {
   joint switch_in_3 = fixed(switch_spot_3, switches[3].seat, same_way: true)
 
   // why: 0.4 mm of tape lies under the board.
-  frame board_spot = place(origin: [0, -2.4 mm, 97.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame board_spot = place(origin: [0, -1.6 mm, 104.5 mm], z: [0, -1, 0], x: [-1, 0, 0])
   joint board_in = fixed(board_spot, board.seat, same_way: true)
   frame battery_spot = place(origin: [0, -1.5 mm, 36 mm], z: [0, -1, 0], x: [1, 0, 0])
   joint battery_in = fixed(battery_spot, battery.seat, same_way: true)
@@ -39,10 +40,15 @@ assembly "Slim nursery button" {
   joint screws_in_2 = fixed(shell.left_seat, screws[2].seat, same_way: true)
   joint screws_in_3 = fixed(shell.right_seat, screws[3].seat, same_way: true)
 
+  // The cover lifts as its screw is loosened, then turns toward the room. The screw stays in its post.
+  joint cover_turn = cylindrical(shell.cover_pivot, cover.pivot, limit: 0..90 deg, limit_z: 0..1.2 mm, at: 0 deg, at_z: 0 mm, same_way: true)
+  joint screws_in_4 = fixed(cover.screw_seat, screws[4].seat, same_way: true)
+
   fit case_threads = threaded(screws, backplate)
 
   check no_collisions(sweep: [])
   check clearance(fan_pad, battery) >= 0.8 mm
   check clearance(battery, backplate) >= 0 mm
   check clearance(light_pad, board) >= 0.4 mm
+  check clearance(light_pad, backplate) >= 0 mm
 }

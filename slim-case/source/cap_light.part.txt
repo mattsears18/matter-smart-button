@@ -22,6 +22,10 @@ part "Light pad" {
   sketch flange_plan on xy(5.3 mm) { outline = rect(pad_w + 3 mm, pad_h + 3 mm, corner: 5.5 mm) - rect(pad_w - 3.2 mm, pad_h - 3.2 mm, corner: 2.4 mm) }
   flange_ring = extrude(flange_plan, 1.4 mm)
 
+  // why: clears the charging port, which reaches under this edge.
+  sketch port_gap_plan on xy(7 mm) { outline = rect(12 mm, 3.4 mm, center: [0, 20.5 mm]) }
+  port_gap = cut(port_gap_plan, depth: 1.7 mm)
+
   soft_edge = fillet(edges(face.end, face.sides), 1 mm)
 
   // A sun, sunk in so a finger can feel it.

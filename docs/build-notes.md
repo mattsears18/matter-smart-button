@@ -49,6 +49,17 @@ The [draft firmware](../firmware) is written to do the following, but none of it
 - shut down at 3.4 V, before the battery is empty
 - charge at 100 mA, which takes about six hours
 
+## Charging port
+
+The board's USB-C port faces the top edge of the case, behind a cover held by one screw.
+
+- **Room for the plug:** in the model, a 12.35 x 6.5 mm plug housing fits, with 0.1 mm to spare at its tightest point. That's the largest housing the USB-C standard allows.
+- **The cover locks itself.** Its back sits 0.8 mm inside the opening, so it's meant to turn only after the screw is loosened by about 1.2 mm.
+- **Stops hold the board** at both ends, so a plug doesn't push or pull on tape. In simulation they passed a 60 N push and a 40 N pull, each with a safety factor above 2.
+- **Case strength:** in simulation, a 70 N pull on the front passed with a safety factor of 2.75. A hard lean on either pad came out well above the target of 2, but those runs only count as estimates.
+
+These runs assume PETG. They don't cover screw threads, wall anchors, repeated use or a poor print.
+
 ## Main risks
 
 | Risk | Plan |
@@ -56,5 +67,6 @@ The [draft firmware](../firmware) is written to do the following, but none of it
 | Apple Home doesn't accept the button | Run the pairing test before connecting the battery or building the case |
 | Weak Thread signal at the wall | Measure it there, and add a powered Thread device nearby if needed |
 | Battery life falls short | Measure the average current before mounting it |
-| The board is taller than assumed | Measure it before printing the final case |
-| A child gets to the battery | Closed with screws, no outside charging port, and a qualified review before use |
+| The board is taller than assumed, which also moves the port | Measure it before printing the final case |
+| A child gets to the battery | Closed with screws, a screwed-down cover over the charging port, and a qualified review before use |
+| A child gets tangled in the charging cord | Charge only with an adult there, and put the cord away afterward |

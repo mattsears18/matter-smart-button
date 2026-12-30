@@ -1,0 +1,129 @@
+{
+ "title": "Hard lean on the light pad",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "0.6 mm",
+ "body": "light_pad",
+ "inputs": [
+  "abs(backplate.stop_top - 4.8 mm) < 0.3 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dgx69b22166136261;axis=z;parts=3iv3f,1,0 7n5jg,1,1 czyni,5,0 kqsqs,1,0 qusya,1,1 rrmd8,4,2 stak5,1,0 t967d,1,1;7n5jg:contact=-31.5,31.5,-31.5,31.5 -22,22,-22,22 5.3,10.3,5.3,8.8;qusya:contact=-31.5,31.5,-8.9,8.9 -22,22,4,22 5.3,10.3,5.3,6.1;rrmd8:contact=-31.5,31.5,-28,16,-16,28 -22,22,-6.2,-6.2,6.2,6.2 5.3,10.3,5.3,5.3,7.9,7.9;t967d:contact=-31.5,31.5,-31.5,31.5 -22,22,-22,22 5.3,10.3,5.3,7.4;7n5jg:material=PETG;t967d:material=PETG;abs(backplate.stop_top - 4.8 mm) < 0.3 mm @ backplate.stop_top:mm1:4.8 @ abs(backplate.stop_top-4.8) < 0.3=true;#=197wb8j",
+  "touches": "0=1;0:7n5jg=1;0:t967d=1;1=1;1:7n5jg=1;1:t967d=1;2=1;2:7n5jg=1;2:t967d=1;3=1;3:7n5jg=1;3:t967d=1;4=1;4:7n5jg=1;4:t967d=1;5=1;5:7n5jg=1;5:t967d=1;6=0;7=0;8=0;9=0",
+  "strength": "formed=",
+  "answer": "source=dgx69b22166136261;axis=z;solid=3087405805;strength=588439955;up=[0,1,0];asked=1626476326;seconds=10",
+  "edges": "yd5tgd=x -31.5~-18 -31.5~31.5 near max0:-26 min1:-6|skirt concave [0,0,1] from [-28.4,-18.9,5.3] to [-26,-16.5,7.9] 0t7z-lbb2-157-l1yt-c2hd-@r162|port_gap flat [1,0,0] from [-6,18.9,5.3] to [-6,22,7] 0t7z-lpm3-91-@ossp;1qdvvhb=x 18~31.5 -31.5~31.5 near min0:26 min1:6|skirt concave [0,0,1] from [26,16.5,5.3] to [28.4,18.9,7.9] 0t7z-seke-157-c2hd-l1yt-@rzt8|port_gap flat [-1,0,0] from [6,18.9,5.3] to [6,22,7] 0t7z-lpm3-91-@4rii;191dep1=x -18~-10.3 -31.5~31.5 median min0:-6 max1:-26,y 18.9~22 -22~22 middle max:22 min2:18.9|port_gap flat [1,0,0] from [-6,18.9,5.3] to [-6,22,7] 0t7z-lpm3-91-@ossp|skirt concave [0,0,1] from [-28.4,16.5,5.3] to [-26,18.9,7.9] 0t7z-bkrc-157-xrv6-g9ao-@rcj7|skirt flat [0,-1,0] from [-26,18.9,5.3] to [26,18.9,7.9] 0t7z-o4ff-85-elxa-@7z50;1qw5351=x 10.3~18 -31.5~31.5 median min0:6 min1:26,y 18.9~22 -22~22 middle max:22 min2:18.9|port_gap flat [-1,0,0] from [6,18.9,5.3] to [6,22,7] 0t7z-lpm3-91-@4rii|skirt concave [0,0,1] from [26,16.5,5.3] to [28.4,18.9,7.9] 0t7z-seke-157-c2hd-l1yt-@rzt8|skirt flat [0,-1,0] from [-26,18.9,5.3] to [26,18.9,7.9] 0t7z-o4ff-85-elxa-@7z50;7iz4ae=x -10.4~-9.2 -28.4~28.4 middle min:-28.4 max:28.4,y 2.3~16.3 -18.9~18.9 middle max:18.9 min:-18.9;1jmdm62=x 9.2~10.4 -28.4~28.4 middle max:28.4 min:-28.4,y 2.3~16.3 -18.9~18.9 middle max:18.9 min:-18.9;2j60tb=x 9~9 5.16~10.39 near max0:8.34 max1:10.04,y 9~9 5.16~10.39 near max1:8.34 max0:10.04,z 9.9~9.9 9.9~9.9 near min:9.9 min:9.9|icon flat [0.71,-0.71,0] from [5.52,7.21,9.9] to [8.34,10.04,10.3] 0t7z-ahhc-20-dh1p-@nn6d|icon flat [-0.71,0.71,0] from [7.21,5.52,9.9] to [10.04,8.34,10.3] 0t7z-ahhc-20-8tmx-@fovk;yq3k8e=x -9~-9 -10.39~-5.16 near min0:-8.34 min1:-10.04,y 9~9 5.16~10.39 near max1:8.34 max0:10.04,z 9.9~9.9 9.9~9.9 near min:9.9 min:9.9|icon flat [-0.71,-0.71,0] from [-8.34,7.21,9.9] to [-5.52,10.04,10.3] 0t7z-o4ff-20-6xvq-@db1e|icon flat [0.71,0.71,0] from [-10.04,5.52,9.9] to [-7.21,8.34,10.3] 0t7z-o4ff-20-ugsa-@q10j;1numb8u=x 9~9 5.16~10.39 near max0:8.34 max1:10.04,y -9~-9 -10.39~-5.16 near min1:-8.34 min0:-10.04,z 9.9~9.9 9.9~9.9 near min:9.9 min:9.9|icon flat [0.71,0.71,0] from [5.52,-10.04,9.9] to [8.34,-7.21,10.3] 0t7z-s0yb-20-jbre-@bpta|icon flat [-0.71,-0.71,0] from [7.21,-8.34,9.9] to [10.04,-5.52,10.3] 0t7z-s0yb-20-s972-@l9c7;csptf=x -9~-9 -10.39~-5.16 near min0:-8.34 min1:-10.04,y -9~-9 -10.39~-5.16 near min1:-8.34 min0:-10.04,z 9.9~9.9 9.9~9.9 near min:9.9 min:9.9|icon flat [-0.71,0.71,0] from [-8.34,-10.04,9.9] to [-5.52,-7.21,10.3] 0t7z-m3x4-20-22j7-@p8eh|icon flat [0.71,-0.71,0] from [-10.04,-8.34,9.9] to [-7.21,-5.52,10.3] 0t7z-m3x4-20-tcqz-@e3ng"
+ },
+ "partBox": [
+  [-31.5,-22,5.3],
+  [31.5,22,10.3]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Left rim",
+   "faces": [
+    "skirt flat [0,0,-1] from [-31.5,-22,5.3] to [31.5,22,5.3] 0t7z-lpm3-20-@bh6i"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-31.5 mm","-18 mm"]
+   }
+  },
+  {
+   "name": "Right rim",
+   "faces": [
+    "skirt flat [0,0,-1] from [-31.5,-22,5.3] to [31.5,22,5.3] 0t7z-lpm3-20-@bh6i"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["18 mm","31.5 mm"]
+   }
+  },
+  {
+   "name": "Top left rim",
+   "faces": [
+    "skirt flat [0,0,-1] from [-31.5,-22,5.3] to [31.5,22,5.3] 0t7z-lpm3-20-@bh6i"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-18 mm","-10.3 mm"],
+    "y": ["18.9 mm","22 mm"]
+   }
+  },
+  {
+   "name": "Top right rim",
+   "faces": [
+    "skirt flat [0,0,-1] from [-31.5,-22,5.3] to [31.5,22,5.3] 0t7z-lpm3-20-@bh6i"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["10.3 mm","18 mm"],
+    "y": ["18.9 mm","22 mm"]
+   }
+  },
+  {
+   "name": "Left board wall",
+   "faces": [
+    "face flat [0,0,-1] from [-28.4,-18.9,7.9] to [28.4,18.9,7.9] 0t7z-lpm3-100-@nfva"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-10.4 mm","-9.2 mm"],
+    "y": ["2.3 mm","16.3 mm"]
+   }
+  },
+  {
+   "name": "Right board wall",
+   "faces": [
+    "face flat [0,0,-1] from [-28.4,-18.9,7.9] to [28.4,18.9,7.9] 0t7z-lpm3-100-@nfva"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["9.2 mm","10.4 mm"],
+    "y": ["2.3 mm","16.3 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Palm 1",
+   "faces": [
+    "icon flat [0,0,1] from [5.16,5.16,9.9] to [10.39,10.39,9.9] 0t7z-vm4z-52-1t0v-tsvr-@zz9g"
+   ],
+   "spot": ["9 mm","9 mm","9.9 mm"],
+   "force": [0,0,"-28 N"],
+   "supports": false
+  },
+  {
+   "name": "Palm 2",
+   "faces": [
+    "icon flat [0,0,1] from [-10.39,5.16,9.9] to [-5.16,10.39,9.9] 0t7z-wpxm-52-x56k-tsvr-@zz9g"
+   ],
+   "spot": ["-9 mm","9 mm","9.9 mm"],
+   "force": [0,0,"-28 N"],
+   "supports": false
+  },
+  {
+   "name": "Palm 3",
+   "faces": [
+    "icon flat [0,0,1] from [5.16,-10.39,9.9] to [10.39,-5.16,9.9] 0t7z-k8ia-52-a92k-1t0v-@zz9g"
+   ],
+   "spot": ["9 mm","-9 mm","9.9 mm"],
+   "force": [0,0,"-28 N"],
+   "supports": false
+  },
+  {
+   "name": "Palm 4",
+   "faces": [
+    "icon flat [0,0,1] from [-10.39,-10.39,9.9] to [-5.16,-5.16,9.9] 0t7z-2uqz-52-a92k-x56k-@zz9g"
+   ],
+   "spot": ["-9 mm","-9 mm","9.9 mm"],
+   "force": [0,0,"-28 N"],
+   "supports": false
+  }
+ ]
+}

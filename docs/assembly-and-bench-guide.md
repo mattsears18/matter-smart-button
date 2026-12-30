@@ -22,32 +22,22 @@ Build one button all the way through before you start another. Do the steps in o
 - 1 Seeed Studio XIAO nRF52840 board (102010448)
 - 1 Adafruit 1578 lithium battery, 3.7 V 500 mAh
 - 4 B3F-4000 tactile switches, Aratas (formerly Omron Components)
-- 4 M3x8 pan head Phillips screws (BFirst Industrial MPMS 003 0008 PH), for the bench
-- 4 M3x10 button head screws, for the finished button
+- 5 M3x8 pan head Phillips screws (BFirst Industrial MPMS 003 0008 PH): four close the case and one holds the port cover
 
-**M3x8 pan head screws are for bench testing only.** On paper they fit, but don't mount the button in the nursery with them. The finished button needs M3x10 button heads.
-
-| | M3x8 pan head, bench only | M3x10 button head, in the design |
-|---|---|---|
-| Head width, in a 6.2 mm recess | 5.84 mm, a tight fit in a printed hole | 5.7 mm |
-| Head height, in a 2 mm deep recess | 2.29 mm, sticks out about 0.3 mm | 1.65 mm, sits below the surface |
-| Thread in the back plate | 4.9 mm | 6.9 mm |
-| Opens with | Any Phillips screwdriver | 2 mm hex key |
-
-The shorter screw has about 30% less thread, and the strength estimate didn't test the thread grip of either screw. Get M3x10 button heads before wall mounting.
+The screws go into printed threads, about 5 mm deep in the case and 4 mm at the port cover. Nobody has tested how well those threads hold, so stop turning as soon as a screw is snug.
 
 **Tools**
 
-- Mac, and a USB-C cable that carries data
+- Mac, and a USB-C cable that carries data, with a plug housing no bigger than 12.35 x 6.5 mm
 - iPhone, and a Thread home hub: HomePod mini, HomePod (2nd generation) or a Thread-capable Apple TV 4K
 - Fine-tip soldering iron, thin solder, flux, tweezers, flush cutters
 - Multimeter with a continuity beep and a mA range
 - About 30 gauge insulated wire, heat-shrink or Kapton tape, thin double-sided tape
-- Calipers, a Phillips screwdriver, a 2 mm hex key for the button heads, safety glasses
+- Calipers, a Phillips screwdriver, safety glasses
 - A clear, non-flammable surface for battery work
 - Optional: Nordic Power Profiler Kit II, the only way here to confirm battery life
 
-**Files:** [`slim-button-xiao-nrf52840-draft-1.uf2`](../firmware/untested-draft/slim-button-xiao-nrf52840-draft-1.uf2), and the [case parts](../slim-case/print). The right back plate has a shallow 0.5 mm battery pocket. An older print without it is out of date.
+**Files:** [`slim-button-xiao-nrf52840-draft-1.uf2`](../firmware/untested-draft/slim-button-xiao-nrf52840-draft-1.uf2), and the [case parts](../slim-case/print). The right case has an opening in its top edge for USB-C. An older print without it is out of date.
 
 ## Step 1: Load the firmware
 
@@ -112,16 +102,18 @@ Unplug USB before soldering. Each button uses four switches.
 The maker doesn't give the board's height, so the design assumes 4.5 mm.
 
 1. Measure the board from its underside to the top of the USB socket.
-2. Dry-fit the board on the back plate with its tape and wires, USB socket facing the middle of the case. Measure from the plate to the top of the socket.
+2. Dry-fit the board on the back plate with its tape and wires, USB socket facing the top edge. Measure from the floor of its pocket to the top of the socket.
 3. Measure the battery without squeezing it.
 4. Drop a screw into each recess of the case front.
+5. Lay the case front over the back plate and board, and plug your USB-C cable in through the top edge. Take it apart again afterward.
 
 | Check | Pass | Stop |
 |---|---|---|
 | Board alone | 4.5 mm or less | Over 4.5 mm, unless the next check passes |
 | Board with tape and wires | 5.0 mm or less | Over 5.0 mm: the light pad could press on it |
 | Battery | 30 x 36 x 5.05 mm or smaller | Any side larger |
-| Screw heads | Drop in and turn freely | They bind: open the recess by hand with a 1/4 inch drill bit |
+| USB-C plug | Goes all the way in without touching the case | It catches: try a slimmer cable, or fix the board height |
+| Screw heads | Drop in and turn freely, and sit below the surface | They bind: open the recess by hand with a 1/4 inch drill bit |
 
 The battery's own wires may be too thick to run under the board. Put only the bare end on the pad, with the insulated part beyond the board's edge. If that isn't possible, stop.
 
@@ -169,13 +161,15 @@ Unplug USB. Don't mount it on the wall yet.
 
 1. Before fitting the parts, turn a screw into each of the four back plate holes once, slowly, to check the printed threads. Stop turning as soon as it's snug.
 2. Tape the battery into its pocket behind the fan pad with thin tape. Don't use foam.
-3. Tape the board between its two walls behind the light pad, with the USB socket facing the middle.
+3. Tape the board between its two walls behind the light pad, with the USB socket facing the top edge. The board should touch the stops at both ends. Keep the battery wires and joints away from the opening.
 4. Set the four switches on their blocks. Run every wire through the gaps, with none crossing the battery, a block or a rim.
 5. Lay the case front face down and drop in both pads from behind: the sun at the top, the fan at the bottom.
 6. Hook the back plate's two tabs under the top edge, then lower the rest. It should close with finger pressure.
 7. Fit the two bottom screws, then one on each side. Stop when snug.
+8. Put the port cover over the opening in the top edge and fit the fifth screw. Stop when snug.
+9. Loosen that screw about two and a half turns, swing the cover aside and plug in USB. Then unplug it, swing the cover back and tighten it.
 
-**Pass:** the case closes without bulging, both pads click and spring back, and 10 presses on each pad work. A gentle pull at each edge opens no gap.
+**Pass:** the case closes without bulging, both pads click and spring back, and 10 presses on each pad work. A gentle pull at each edge opens no gap. The port cover doesn't move by hand when its screw is snug.
 
 **Stop:** if it needs force, open it and find the trapped wire. Forcing it can crush the battery. If a screw keeps turning, its printed thread has stripped, so reprint the back plate.
 
@@ -183,7 +177,8 @@ Leave it on the bench for a week, out of children's reach. Open it to check the 
 
 **Before it goes in the nursery**
 
-- [ ] M3x10 button head screws fitted
+- [ ] All five M3x8 screws snug, with their heads below the surface
+- [ ] USB-C plugs in and out with the case closed, and the board doesn't shift
 - [ ] Case printed in PETG, the material used in the strength estimate
 - [ ] Average current confirmed at 30 µA or less, or you accept charging it more often
 - [ ] Low battery warning, shutdown and restart on USB all seen working
@@ -199,6 +194,7 @@ Leave it on the bench for a week, out of children's reach. Open it to check the 
 | Battery reading, charging, shutdown at 3.4 V | Written from the maker's documents |
 | Battery life | Estimated at 16 to 20 months, about 10 at worst |
 | Case fit, screws and wire routing | Checked in the model only, without wires |
+| Charging port and cover | Checked in the model only |
 | Case strength | Estimated in the model only |
 
 ## Sources
